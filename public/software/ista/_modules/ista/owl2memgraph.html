@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
     <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
-        <title>ista.owl2memgraph - ista 0.1.0</title>
+        <title>ista.owl2memgraph - ista 0.2.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -160,7 +160,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">ista 0.1.0</div></a>
+      <a href="../../index.html"><div class="brand">ista 0.2.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +181,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">ista 0.1.0</span>
+  <span class="sidebar-brand-text">ista 0.2.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -617,13 +617,17 @@
                             <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_fragment</span><span class="p">(</span><span class="n">ind_iri</span><span class="p">),</span>
                         <span class="p">}</span>
 
-                    <span class="c1"># Get class name if it&#39;s a named class</span>
-                    <span class="n">class_str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">class_expr</span><span class="p">)</span>
-                    <span class="k">if</span> <span class="n">class_str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;NamedClass(&quot;</span><span class="p">):</span>
-                        <span class="c1"># Extract IRI from NamedClass(IRI(...))</span>
-                        <span class="n">class_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_fragment</span><span class="p">(</span><span class="n">class_str</span><span class="p">)</span>
+                    <span class="c1"># Get class name from the class expression</span>
+                    <span class="n">class_name</span> <span class="o">=</span> <span class="kc">None</span>
+                    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">class_expr</span><span class="p">,</span> <span class="s2">&quot;get_expression_type&quot;</span><span class="p">)</span> <span class="ow">and</span> \
+                       <span class="n">class_expr</span><span class="o">.</span><span class="n">get_expression_type</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;NamedClass&quot;</span><span class="p">:</span>
+                        <span class="n">cls_iri</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">class_expr</span><span class="o">.</span><span class="n">get_class</span><span class="p">()</span><span class="o">.</span><span class="n">get_iri</span><span class="p">())</span>
+                        <span class="n">class_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_fragment</span><span class="p">(</span><span class="n">cls_iri</span><span class="p">)</span>
                     <span class="k">else</span><span class="p">:</span>
-                        <span class="n">class_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_fragment</span><span class="p">(</span><span class="n">class_str</span><span class="p">)</span>
+                        <span class="c1"># Fallback: use functional syntax string</span>
+                        <span class="n">class_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_fragment</span><span class="p">(</span>
+                            <span class="n">class_expr</span><span class="o">.</span><span class="n">to_functional_syntax</span><span class="p">()</span>
+                        <span class="p">)</span>
 
                     <span class="k">if</span> <span class="n">class_name</span> <span class="ow">and</span> <span class="n">class_name</span> <span class="o">!=</span> <span class="s2">&quot;NamedIndividual&quot;</span><span class="p">:</span>
                         <span class="n">individuals</span><span class="p">[</span><span class="n">ind_iri</span><span class="p">][</span><span class="s2">&quot;types&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">class_name</span><span class="p">)</span>
@@ -670,13 +674,15 @@
             <span class="k">elif</span> <span class="n">axiom_type</span> <span class="o">==</span> <span class="s2">&quot;ObjectPropertyAssertion&quot;</span><span class="p">:</span>
                 <span class="c1"># Extract relationship</span>
                 <span class="k">try</span><span class="p">:</span>
-                    <span class="n">prop</span> <span class="o">=</span> <span class="n">axiom</span><span class="o">.</span><span class="n">get_property</span><span class="p">()</span>
-                    <span class="n">source</span> <span class="o">=</span> <span class="n">axiom</span><span class="o">.</span><span class="n">get_source</span><span class="p">()</span>
-                    <span class="n">target</span> <span class="o">=</span> <span class="n">axiom</span><span class="o">.</span><span class="n">get_target</span><span class="p">()</span>
+                    <span class="n">prop</span> <span class="o">=</span> <span class="n">axiom</span><span class="o">.</span><span class="n">get_property</span><span class="p">()</span>   <span class="c1"># ObjectProperty</span>
+                    <span class="n">source</span> <span class="o">=</span> <span class="n">axiom</span><span class="o">.</span><span class="n">get_source</span><span class="p">()</span>   <span class="c1"># NamedIndividual</span>
+                    <span class="n">target</span> <span class="o">=</span> <span class="n">axiom</span><span class="o">.</span><span class="n">get_target</span><span class="p">()</span>   <span class="c1"># NamedIndividual</span>
 
                     <span class="n">source_iri</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">get_iri</span><span class="p">())</span>
                     <span class="n">target_iri</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">get_iri</span><span class="p">())</span>
-                    <span class="n">prop_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_fragment</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">prop</span><span class="o">.</span><span class="n">get_iri</span><span class="p">()))</span>
+                    <span class="n">prop_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_fragment</span><span class="p">(</span>
+                        <span class="nb">str</span><span class="p">(</span><span class="n">prop</span><span class="o">.</span><span class="n">get_iri</span><span class="p">())</span>
+                    <span class="p">)</span>
 
                     <span class="c1"># Ensure both individuals exist</span>
                     <span class="k">for</span> <span class="n">iri</span> <span class="ow">in</span> <span class="p">[</span><span class="n">source_iri</span><span class="p">,</span> <span class="n">target_iri</span><span class="p">]:</span>
@@ -808,8 +814,10 @@
 <span class="s2">                        MATCH (b:Individual </span><span class="se">{{</span><span class="s2">iri: rel.target</span><span class="se">}}</span><span class="s2">)</span>
 <span class="s2">                        CREATE (a)-[:</span><span class="si">{</span><span class="n">rel_type</span><span class="si">}</span><span class="s2">]-&gt;(b)</span>
 <span class="s2">                        &quot;&quot;&quot;</span>
-                        <span class="n">session</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">rels</span><span class="o">=</span><span class="n">rels</span><span class="p">)</span>
-                        <span class="n">loaded</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">rels</span><span class="p">)</span>
+                        <span class="n">result</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">rels</span><span class="o">=</span><span class="n">rels</span><span class="p">)</span>
+                        <span class="n">summary</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">consume</span><span class="p">()</span>
+                        <span class="n">created</span> <span class="o">=</span> <span class="n">summary</span><span class="o">.</span><span class="n">counters</span><span class="o">.</span><span class="n">relationships_created</span>
+                        <span class="n">loaded</span> <span class="o">+=</span> <span class="n">created</span>
                     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                         <span class="n">errors</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">rels</span><span class="p">)</span>
                         <span class="k">if</span> <span class="n">errors</span> <span class="o">&lt;=</span> <span class="mi">5</span><span class="p">:</span>
@@ -1382,7 +1390,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

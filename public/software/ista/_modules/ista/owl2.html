@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
     <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
-        <title>ista.owl2 - ista 0.1.0</title>
+        <title>ista.owl2 - ista 0.2.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -160,7 +160,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">ista 0.1.0</div></a>
+      <a href="../../index.html"><div class="brand">ista 0.2.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +181,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">ista 0.1.0</span>
+  <span class="sidebar-brand-text">ista 0.2.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -317,6 +317,42 @@
 <span class="sd">&quot;&quot;&quot;</span>
 
 <span class="k">try</span><span class="p">:</span>
+    <span class="c1"># On Windows, Python 3.8+ restricts DLL search paths. We must</span>
+    <span class="c1"># pre-load DLL dependencies (sqlite3, libpq) before importing the</span>
+    <span class="c1"># C++ extension, since os.add_dll_directory alone is not sufficient</span>
+    <span class="c1"># for transitive dependencies.</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_sys</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_os</span>
+
+    <span class="k">if</span> <span class="n">_sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s2">&quot;win32&quot;</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">ctypes</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_ctypes</span>
+
+        <span class="n">_dll_search_dirs</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="sa">r</span><span class="s2">&quot;C:\bin&quot;</span><span class="p">,</span>
+            <span class="sa">r</span><span class="s2">&quot;C:\Program Files\PostgreSQL\14\bin&quot;</span><span class="p">,</span>
+            <span class="n">_os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_sys</span><span class="o">.</span><span class="n">prefix</span><span class="p">,</span> <span class="s2">&quot;Library&quot;</span><span class="p">,</span> <span class="s2">&quot;bin&quot;</span><span class="p">),</span>  <span class="c1"># conda env</span>
+        <span class="p">]</span>
+        <span class="c1"># Auto-discover MySQL Server lib directory</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">glob</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_glob</span>
+        <span class="n">_mysql_dirs</span> <span class="o">=</span> <span class="n">_glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;C:\Program Files\MySQL\MySQL Server*\lib&quot;</span><span class="p">)</span>
+        <span class="n">_dll_search_dirs</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">_mysql_dirs</span><span class="p">)</span>
+        <span class="c1"># Register search directories (Python 3.8+)</span>
+        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">_os</span><span class="p">,</span> <span class="s2">&quot;add_dll_directory&quot;</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">_dll_dir</span> <span class="ow">in</span> <span class="n">_dll_search_dirs</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">_os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">_dll_dir</span><span class="p">):</span>
+                    <span class="n">_os</span><span class="o">.</span><span class="n">add_dll_directory</span><span class="p">(</span><span class="n">_dll_dir</span><span class="p">)</span>
+        <span class="c1"># Pre-load known DLL dependencies</span>
+        <span class="k">for</span> <span class="n">_dll_dir</span> <span class="ow">in</span> <span class="n">_dll_search_dirs</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">_os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">_dll_dir</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="k">for</span> <span class="n">_dll_name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;sqlite3.dll&quot;</span><span class="p">,</span> <span class="s2">&quot;libpq.dll&quot;</span><span class="p">,</span> <span class="s2">&quot;libmysql.dll&quot;</span><span class="p">]:</span>
+                <span class="n">_dll_path</span> <span class="o">=</span> <span class="n">_os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_dll_dir</span><span class="p">,</span> <span class="n">_dll_name</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">_os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">_dll_path</span><span class="p">):</span>
+                    <span class="k">try</span><span class="p">:</span>
+                        <span class="n">_ctypes</span><span class="o">.</span><span class="n">WinDLL</span><span class="p">(</span><span class="n">_dll_path</span><span class="p">)</span>
+                    <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+                        <span class="k">pass</span>
+
     <span class="c1"># Import everything from the C++ extension</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">_libista_owl2</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 
@@ -358,9 +394,12 @@
         <span class="c1"># Serializers &amp; Parsers</span>
         <span class="n">FunctionalSyntaxSerializer</span><span class="p">,</span>
         <span class="n">Literal</span><span class="p">,</span>
+        <span class="n">LoadingPhase</span><span class="p">,</span>
         <span class="n">LoadingStats</span><span class="p">,</span>
         <span class="c1"># Data Loading</span>
         <span class="n">MappingMode</span><span class="p">,</span>
+        <span class="c1"># Progress reporting</span>
+        <span class="n">ProgressEvent</span><span class="p">,</span>
         <span class="n">MappingSpecException</span><span class="p">,</span>
         <span class="n">MatchCriteria</span><span class="p">,</span>
         <span class="n">NamedClass</span><span class="p">,</span>
@@ -492,7 +531,9 @@
         <span class="s2">&quot;RelationshipMapping&quot;</span><span class="p">,</span>
         <span class="s2">&quot;TransformDef&quot;</span><span class="p">,</span>
         <span class="s2">&quot;ValidationResult&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;LoadingPhase&quot;</span><span class="p">,</span>
         <span class="s2">&quot;LoadingStats&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;ProgressEvent&quot;</span><span class="p">,</span>
         <span class="s2">&quot;DataMappingSpec&quot;</span><span class="p">,</span>
         <span class="s2">&quot;DataLoader&quot;</span><span class="p">,</span>
         <span class="s2">&quot;MappingSpecException&quot;</span><span class="p">,</span>
@@ -535,7 +576,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
