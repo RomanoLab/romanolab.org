@@ -1,12 +1,131 @@
 [
   {
+    "title": "A Phyto-Ontology for Integrative Therapeutic Discovery",
+    "authors": "Hewryk OSI & Romano JD",
+    "journal": "Lecture notes in computer science",
+    "pages": "68-72",
+    "year": 2026,
+    "month": "July",
+    "doi": "10.1007/978-3-032-30813-9_13",
+    "la": true,
+    "ca": true
+  },
+  {
+    "title": "Semantic knowledge improves molecular machine learning for chemical toxicity prediction",
+    "authors": "Albi G, Dagliati A, Bellazzi R, & Romano JD",
+    "journal": "iScience",
+    "volume": "29",
+    "issue": "8",
+    "pages": "116937",
+    "year": 2026,
+    "month": "August",
+    "doi": "10.1016/j.isci.2026.116937",
+    "pmid": "42542678",
+    "pmcid": "PMC13427666",
+    "la": true,
+    "ca": true,
+    "abstract": "Quantitative structure-activity relationship (QSAR) modeling predicts chemical activity from structural and physico-chemical molecular properties. Beyond molecular structure, a growing body of semantic knowledge-often represented as knowledge graphs, in which biomedical entities are linked by interpretable relations reflecting scientific evidence-can inform computational toxicology. Here, we assess adding semantic knowledge to graph neural network (GNN)-based QSAR modeling to improve assay- and endpoint-level toxicity prediction, formulated as binary classification of active/inactive compounds. Both approaches we investigate use GNNs to learn molecular representations and augment them with semantic knowledge. Across publicly available in silico toxicity datasets, including Tox21 assays and external endpoints, semantic models improve discrimination while maintaining calibration comparable to structure-only QSAR models. Model explanations show that semantic knowledge helps the GNN encoder focus on substructures with known toxicity effects. Integrating mechanistic semantic context with molecular structure offers a route to more accurate and interpretable toxicity models that support chemical safety assessment."
+  },
+  {
+    "title": "The relative importance of neighborhood environment features in explaining preeclampsia risk using machine learning",
+    "authors": "Paris CF, Ledyard R, Just AC, South EC, Tiako MJN, Canelón SP, Burris HH, & Romano JD",
+    "journal": "Pregnancy",
+    "volume": "2",
+    "issue": "6",
+    "pages": "e70347",
+    "year": 2026,
+    "month": "November",
+    "doi": "10.1002/pmf2.70347",
+    "pmid": "42819622",
+    "pmcid": "PMC13624381",
+    "la": true,
+    "ca": true,
+    "abstract": "Introduction: Disentangling the role of the neighborhood environment in preeclampsia pathogenesis is crucial for addressing social and structural determinants of pregnancy health. Building on epidemiologic studies demonstrating environmental associations with preeclampsia, we used a machine learning approach to determine the relative importance of multiple simultaneous neighborhood features to facilitate prioritization of community pregnancy health initiatives. Methods: We linked 26 features from the neighborhood environment, encompassing social vulnerability, built environment, physical environment, and health vulnerability features, to geocoded residential addresses of participants selected for a matched, nested case-control study from two Philadelphia hospitals. We modeled individual associations of neighborhood features with preeclampsia using conditional logistic regression models. We then built XGBoost models trained on the neighborhood features predicting preeclampsia and applied explainable artificial intelligence (XAI) to disentangle the relative importance of the features associated with preeclampsia. Results: Among 18,754 participants (4689 preeclampsia cases and 14,065 controls), we observed significant associations of neighborhood health and social vulnerability features with preeclampsia. From the XGBoost models, three neighborhood health vulnerability features-prevalence of obesity, prevalence of high blood pressure, and prevalence of short sleep duration among adults-were the most important neighborhood features in predicting preeclampsia. Conclusion: Our findings that neighborhood features vary with respect to their relative importance in predicting preeclampsia demonstrate the value of using XAI to contribute new insights into the vulnerability of pregnant individuals to specific neighborhood environmental features and to inform policy-making priorities for community-level pregnancy health interventions. Specifically, the association between neighborhood hypertension prevalence and preeclampsia, suggests that communities with worse cardiovascular health have a higher preeclampsia risk, which warrants further investigation as a potential avenue for preeclampsia prevention."
+  },
+  {
+    "title": "Per- and Polyfluoroalkyl Substances, Hepatic Lipid Metabolism Genes, and Hepatocellular Carcinoma: Evidence of Gene–Environment Interactions in a Multiethnic Cohort",
+    "authors": "Goodrich JA, Wang H, Paik A, Han S, Baumert B, Romano J, Moghadam R, Li S, Alderete TL, Andra SS, Wright RO, Conti DV, Chatzi L, & Setiawan VW",
+    "journal": "Environmental Health Perspectives",
+    "volume": "134",
+    "issue": "8",
+    "pages": "1159-1168",
+    "year": 2026,
+    "month": "December",
+    "doi": "10.1021/ehp.6c00546",
+    "pmid": "43135156",
+    "pmcid": "PMC13832336",
+    "abstract": "Per- and polyfluoroalkyl substances (PFAS), synthetic pollutants that impact hepatic lipid metabolism, may increase the risk of hepatocellular carcinoma (HCC). We examined associations of prediagnostic blood PFAS levels with HCC risk and examined whether genetic susceptibility to increased hepatic lipid accumulation modified these associations. We analyzed 223 incident HCC cases and 223 matched controls from the Multiethnic Cohort. Concentrations of 12 PFAS were measured in prediagnostic plasma samples. Conditional logistic regression, adjusting for covariates, assessed PFAS-HCC associations. Effect modification was evaluated using a dichotomized polygenic risk score (PRS) for metabolic dysfunction-associated steatotic liver disease (MASLD). Each 2-fold increase in PFHpA and PFNA, respectively, was associated with 1.35 (95% CI: 1.02-1.78; p = 0.035) and 1.31 (1.00-1.72; p = 0.047) times higher HCC odds, respectively; both also exhibited significant dose-response relationships. The association between PFHpA and HCC was stronger in individuals with a high MASLD PRS. Each 2-fold increase in PFHpA was associated with a 1.47 (95% CI: 1.06-2.04; p = 0.021) times higher odds of HCC in individuals with high MASLD genetic risk, but it was not associated with HCC among those with low MASLD genetic risk (odds ratio: 0.98, 95% CI: 0.68-1.42). Although the multiplicative interaction with continuous PFAS did not reach statistical significance (p = 0.088), analyses with categorical PFHpA exposure provided evidence of a positive additive interaction. Prediagnostic concentrations of both short- and long-chain PFAS species were associated with increased HCC risk. Findings for PFHpA suggest that genetic susceptibility to hepatic lipid accumulation may modify PFAS-associated HCC risk, supporting a potential link between environmental exposures, hepatic lipid metabolism, and genetic susceptibility to HCC."
+  },
+  {
+    "title": "Data-driven implementation science synthesis: a topic modeling approach to understand implementation science in the biomedical literature",
+    "authors": "Ashcraft LE, Donnelly HK, Romano JD, Daniels SI, & Mowery DL",
+    "journal": "Implementation Science Communications",
+    "year": 2026,
+    "month": "October",
+    "doi": "10.1186/s43058-026-01110-x",
+    "abstract": "Implementation science (IS) is a far-reaching field covering innumerable concepts to define overarching topics, methods, and perspectives. As the field has grown, there are increasing concerns about effectively synthesizing large swaths of information to interpret key factors important to dissemination and implementations science studies. To understand the scope and trends within Implementation Science (IS) we reviewed the IS literature using Latent Dirichlet Allocation (LDA). We applied an explanatory mixed methods approach (quantitative then qualitative) to identify and characterize groups of themes in the peer reviewed literature. We included PubMed articles from 1975-2023 using a broad set of IS terms in the title and/or abstract. We employed Latent Dirichlet Allocation (LDA) to identify the number of latent clusters in the literature. We confirmed the number of clusters using majority vote from perplexity, CV coherence scores, and UMass coherence scores. Finally, we iteratively reviewed the titles from each cluster giving each cluster a topical label through manual consensus. We analyzed 9,098 LDIS articles from PubMed using natural language processing techniques, namely topic modeling, and identified 15 distinct themes. These themes represent two categories of IS: Metascience (e.g., Theories, Models, and Frameworks) and IS Topics in IS (e.g., Healthcare and Chronic Disease). The number of IS-related articles has increased exponentially with similar articles in both Metascience and IS Topics in IS. Our findings demonstrate an expanding scope of IS over time, providing valuable insights into areas within the field that may require further exploration and discussion. With the incredible growth of IS, these results suggest that informatics approaches may be well-suited to address the magnitude and heterogeneity of the field. This article provides a novel approach in informatics applied to the IS literature."
+  },
+  {
+    "title": "Perfluoroalkyl substances and diabetic kidney disease in youth with type 2 diabetes: A proof-of-concept translational computational toxicology study",
+    "authors": "Seo B, Maretti-Mira AC, Wang H, Matsuba C, Romano JD, Choi YJ, Hampson HE, Salomon MP, Pyle LL, Aung MT, Walker DI, Schaub JA, Conti DV, Nelson JW, Bjornstad P, & Goodrich JA",
+    "journal": "Next Research",
+    "volume": "14",
+    "pages": "102607",
+    "year": 2026,
+    "month": "October",
+    "doi": "10.1016/j.nexres.2026.102607",
+    "abstract": "Background Per- and polyfluoroalkyl substances (PFAS) are widespread pollutants that accumulate in the kidney and may elevate the risk of diabetic kidney disease (DKD) in youth with type 2 diabetes (T2D). However, research on this association and its mechanisms is limited. This study examines the link between PFAS exposure and albuminuria incidence, identifies potential proteomic biomarkers, and validates them using computational toxicology. Methods We analyzed 40 youth from the Treatment Options for Type 2 Diabetes in Adolescents and Youth (TODAY/TODAY2) cohort, which assessed DKD via albuminuria for up to 15 years. Baseline blood PFAS concentrations and proteomics data were collected. Cox proportional hazard models examined associations between PFAS and albuminuria risk. Single-cell RNA sequencing was performed on human kidney spheroids treated with 20µM PFNA to identify kidney-specific proteomic changes. Additionally, ComptoxAI, a database integrating toxicology data, was used to identify relevant pathways. Results Although PFAS mixture burden scores were not significantly associated with incident albuminuria, potentially reflecting limited statistical power, perfluorononanoic acid (PFNA) showed a positive association with albuminuria risk (Hazard Ratio, 3.07, 95% CI: 3.07, 1.12-8.45). 35 of the 7,335 proteins were associated with PFNA and albuminuria risk. Four of the proteins which were positively associated with PFNA in TODAY/TODAY2 also exhibited increased gene expression in kidney spheroids exposed to PFNA. Using ComptoxAI, three of these proteins (THOC1, SPRED1, and MFN1) were part of a network of 4,269 proteins linking PFNA and DKD. These proteins were associated with mitochondrial dynamics and health, protective processes from cellular stress/inflammation, and RNA polymerase II transcriptional activity. Conclusion PFNA exposure was associated with the increased risk of albuminuria in youth with T2D, potentially involving alterations in the regulation of proteins related to renal cellular stress responses. Future studies are warranted to validate the associations and potential molecular mechanisms identified in this study."
+  },
+  {
+    "title": "Enabling Machine-Based Relationship Discovery between Exposures, Biomarkers, and Clinical Outcomes",
+    "authors": "Patel CJ, Ames B, Bell S, Diaz M, Donnay A, Edwards SW, Faustman EM, Fecho K, Habre R, Hartung T, Jarabek AM, Masci AM, Narayan H, Reif DM, Romano JD, Rooney A, Schmitt CP, Shatz M, & Wang RL",
+    "journal": "Environmental Science & Technology",
+    "volume": "60",
+    "issue": "48",
+    "pages": "34444-34453",
+    "year": 2026,
+    "month": "December",
+    "doi": "10.1021/acs.est.6c04598",
+    "pmid": "43125062",
+    "pmcid": "PMC13857508",
+    "abstract": "Causal assessments in environmental health as exemplified by the U.S. EPA's Integrated Science Assessments (ISAs) require reconciling toxicological and epidemiological evidence expressed in incompatible vocabularies and in quantitative terms. Ontologies, knowledge graphs, collaborative wikis, and large language models each address part of this problem, but there is a need for support for machine-based reasoning over exposure-biomarker-outcome relationships together with uncertainty. Working from the chapter of the PM2.5 ISA covering respiratory associations, a group spanning toxicology, exposure science, epidemiology, and biomedical informatics mapped each element of an exposure-to-outcome conceptual model onto existing semantic resources. There is sufficient coverage across exposures, molecular initiating events, phenotypes, and diseases and their relevant biomarkers; however, what is missing is the capacity to attach effect estimates, uncertainty intervals, study design, at-risk population, and provenance to the relationships among them. A path forward is an ontology-grounded probabilistic knowledge graph, populated by supervised machine-assisted extraction and curated by the domain community. We propose testable pilots, each with explicit validation against the PM2.5 ISA and each executable within a single assessment cycle."
+  },
+  {
+    "title": "Session Introduction: AI and Machine Learning in Clinical Medicine Bridging or Separating Model Intelligence and Human Expertise",
+    "authors": "Haredasht FN, Romano JD, Beaulieu-Jones BK, Kim D, Ioannidis A, Tison GH, Daneshjou R, & Chen JH",
+    "journal": "Pacific Symposium on Biocomputing (PSB)",
+    "volume": "31",
+    "pages": "1-11",
+    "year": 2025,
+    "month": "January",
+    "doi": "10.1142/9789819824755_0001",
+    "pmid": "41758129",
+    "abstract": "Artificial Intelligence (AI) technologies continue to expand their role in clinical medicine, with large language models (LLMs) and multimodal systems now applied to communication, imaging, and predictive analytics. Advances in generative and retrieval-augmented methods have improved the accuracy and contextual grounding of clinical summaries, patient messaging, and decision support. At the same time, new benchmarks in imaging, vision, and spontaneous speech have underscored both progress and the persistence of unsolved challenges. Predictive modeling efforts highlight causality, longitudinal trajectories, and informative clinical events, while methodological contributions emphasize uncertainty management, abstention, and interpretable causal structures. Finally, frameworks for evaluation and governance address the crucial gap between laboratory performance and real-world deployment."
+  },
+  {
+    "title": "Extending Tree-Based Automated Machine Learning to Biomedical Image and Text Data Using Custom Feature Extractors",
+    "authors": "Kumar R, Romano JD, Ritchie MD, & Moore JH",
+    "journal": "Genetic and Evolutionary Computation Conference Companion (GECCO Companion)",
+    "pages": "599-602",
+    "year": 2023,
+    "month": "July",
+    "doi": "10.1145/3583133.3590584",
+    "abstract": "Automated machine learning (AutoML) has allowed for many innovations in biomedical data science; however, most AutoML approaches do not support image or text data. To rectify this, we implemented four feature extractors in the Tree-based Pipeline Optimization Tool (TPOT) to make TPOT with Feature Extraction (TPOT-FE), an automated machine learning system that uses genetic programming (GP) to create ideal pipelines for a classification or regression task. These feature extractors enable TPOT-FE to build pipelines that can analyze non-tabular data, including text and images, which are increasingly common biomedical big data modalities that can contain rich quantities of information. We evaluate this approach on six image datasets and four text datasets, including three biomedical datasets, and show that TPOT-FE is able to consistently construct and optimize classification pipelines on all of the datasets."
+  },
+  {
     "title": "Clinical Knowledge Representation in Data Science",
     "authors": "Nguyen TA, Su W, Rajagopalan A, Abdurezak N, Hewryk OSI, & Romano JD",
     "journal": "Annual Review of Biomedical Data Science (accepted; in-press)",
     "year": 2026,
     "la": true,
     "ca": true,
-    "abstract": "The vast potential of observational healthcare data in biomedical discovery remains largely unrealized because clinical records are fragmented, unstructured, and generated for patient care rather than research. Clinical knowledge representation (KR) helps to bridge this gap by encoding information in standardized, computable formats that preserve meaning and context. This review examines KR across the clinical data lifecycle, from its generation in healthcare settings to its transformation for secondary use and its eventual application in data science. We highlight foundational components such as standardized terminologies, ontologies, and common data models that enable data harmonization and interoperability. We further discuss how these structured representations support multimodal data integration and the development of more accurate, interpretable AI models. Adopting a semantic-first approach to KR is essential for transforming fragmented clinical data into reusable, trustworthy knowledge that advances data-driven discovery and improves patient care."
+    "abstract": "The vast potential of observational healthcare data in biomedical discovery remains largely unrealized because clinical records are fragmented, unstructured, and generated for patient care rather than research. Clinical knowledge representation (KR) helps to bridge this gap by encoding information in standardized, computable formats that preserve meaning and context. This review examines KR across the clinical data lifecycle, from its generation in healthcare settings to its transformation for secondary use and its eventual application in data science. We highlight foundational components such as standardized terminologies, ontologies, and common data models that enable data harmonization and interoperability. We further discuss how these structured representations support multimodal data integration and the development of more accurate, interpretable AI models. Adopting a semantic-first approach to KR is essential for transforming fragmented clinical data into reusable, trustworthy knowledge that advances data-driven discovery and improves patient care.",
+    "doi": "10.1146/annurev-biodatasci-092724-050810",
+    "pmid": "42048243",
+    "volume": "9",
+    "issue": "1",
+    "pages": "239-263",
+    "month": "August"
   },
   {
     "title": "Towards symbolic regression for interpretable clinical decision scores",
@@ -15,7 +134,13 @@
     "year": 2026,
     "la": false,
     "ca": false,
-    "abstract": "Medical decision-making makes frequent use of algorithms that combine risk equations with rules, providing clear and standardized treatment pathways. Symbolic regression (SR) traditionally limits its search space to continuous function forms and their parameters, making it difficult to model this decisionmaking. However, due to its ability to derive datadriven, interpretable models, SR holds promise for developing data-driven clinical risk scores. To that end we introduce Brush, an SR algorithm that combines decision-tree-like splitting algorithms with non-linear constant optimization, allowing for seamless integration of rule-based logic into symbolic regression and classification models. Brush achieves Paretooptimal performance on SRBench, and was applied to recapitulate two widely used clinical scoring systems, achieving high accuracy and interpretable models. Compared to decision trees, random forests, and other SR methods, Brush achieves comparable or superior predictive performance while producing simpler models."
+    "abstract": "Medical decision-making makes frequent use of algorithms that combine risk equations with rules, providing clear and standardized treatment pathways. Symbolic regression (SR) traditionally limits its search space to continuous function forms and their parameters, making it difficult to model this decisionmaking. However, due to its ability to derive datadriven, interpretable models, SR holds promise for developing data-driven clinical risk scores. To that end we introduce Brush, an SR algorithm that combines decision-tree-like splitting algorithms with non-linear constant optimization, allowing for seamless integration of rule-based logic into symbolic regression and classification models. Brush achieves Paretooptimal performance on SRBench, and was applied to recapitulate two widely used clinical scoring systems, achieving high accuracy and interpretable models. Compared to decision trees, random forests, and other SR methods, Brush achieves comparable or superior predictive performance while producing simpler models.",
+    "doi": "10.1098/rsta.2024.0588",
+    "pmid": "41952580",
+    "volume": "384",
+    "issue": "2317",
+    "pages": "20240588",
+    "month": "April"
   },
   {
     "title": "Learnable Protein Representations in Computational Biology for Predicting Drug-Target Affinity",
@@ -27,7 +152,12 @@
     "la": false,
     "ca": false,
     "pmid": "41514440",
-    "abstract": "In this review, we discuss the various different types of learnable protein representations that have been used in computational biology, with a particular focus on representations that have been used in the paradigm of predicting drug-target affinity. We explore this from multiple perspectives: the source of protein information used, the training paradigms used in generating and applying such representations, and the types of (deep-learning-based) encoding or embedding methods that have been used to generate and operate on such representations. We focus on drug-target affinity due to its particular relevance and utility in the field of drug development and assessment, and we make suggestions for how drug-target affinity prediction methods development can be further improved by examining the current literature from the aforementioned perspectives. This survey thus serves as a valuable resource for researchers seeking to develop methods for predicting drug-target affinity by exploring how protein information has been used and could be used in effective ways to improve such predictions."
+    "abstract": "In this review, we discuss the various different types of learnable protein representations that have been used in computational biology, with a particular focus on representations that have been used in the paradigm of predicting drug-target affinity. We explore this from multiple perspectives: the source of protein information used, the training paradigms used in generating and applying such representations, and the types of (deep-learning-based) encoding or embedding methods that have been used to generate and operate on such representations. We focus on drug-target affinity due to its particular relevance and utility in the field of drug development and assessment, and we make suggestions for how drug-target affinity prediction methods development can be further improved by examining the current literature from the aforementioned perspectives. This survey thus serves as a valuable resource for researchers seeking to develop methods for predicting drug-target affinity by exploring how protein information has been used and could be used in effective ways to improve such predictions.",
+    "pmcid": "PMC12914985",
+    "volume": "18",
+    "issue": "1",
+    "pages": "25",
+    "month": "January"
   },
   {
     "title": "CASTER-DTA: Equivariant Graph Neural Networks for Predicting Drug-Target Affinity",
@@ -57,7 +187,10 @@
     "url": "https://psb.stanford.edu/psb-online/proceedings/psb26/rajagopalan.pdf",
     "la": true,
     "ca": true,
-    "abstract": "Multi-omics data are instrumental in obtaining a comprehensive picture of complex biological systems. This is particularly useful for women's health conditions, such as endometriosis which has been historically understudied despite having a high prevalence (around 10% of women of reproductive age). Subsequently, endometriosis has limited genetic characterization: current genome-wide association studies explain only 11% of its 47% total estimated heritability. Graph representations provide an intuitive and meaningful way to relate concepts across diverse data sources and address fundamental sparsity and dimensionality challenges with multi-omics data analysis. Here we present DRIVE-KG (Disease Risk Inference and Variant Exploration-Knowledge Graph), which uses a heterogeneous graph representation to integrate biological data from multi-omics datasets: dbSNP, NCBI Human Gene, Omics Pred, GTEx, and Open Targets. We drew directly from the knowledge captured in these data, using nodes to represent genes, single nucleotide polymorphisms, proteins, and phenotypes, and edges to represent relationships between these concepts. We trained two models using DRIVE-KG: a link prediction model to suggest associations between SNPs and two pilot phenotypes (endometriosis and obesity), and a graph convolutional network (GCN) to classify patient-level endometriosis status. We conducted the patient-level classification using data from 1,441 Penn Medicine BioBank participants with gold standard chart-reviewed endometriosis status. The link prediction model uncovered 66 high-confidence (score ≥ 0.95) previously unreported SNP-endometriosis associations. Many of these variants were linked to obesity/body mass index traits (24.2%), lipid metabolism (6%), and depressive disorders (4.5%), showing agreement with emerging hypotheses about endometriosis etiology. In contrast, 11% of the 149 high confidence, candidate SNP-obesity associations (score ≥ 0.9888) were in LD with known obesity associations. The GCN to classify patient endometriosis status had an AUPRC of 0.738 compared to 0.679 for a genetic risk score. Despite this moderate improvement, we found that the GCN learned meaningful stratification of underlying adenomyosis signal and severe grades of endometriosis. We have demonstrated that heterogeneous integration of multi-omics data is valuable for diverse downstream tasks-including discovery and clinical prediction-particularly for understudied diseases where traditional genomic approaches are insufficient."
+    "abstract": "Multi-omics data are instrumental in obtaining a comprehensive picture of complex biological systems. This is particularly useful for women's health conditions, such as endometriosis which has been historically understudied despite having a high prevalence (around 10% of women of reproductive age). Subsequently, endometriosis has limited genetic characterization: current genome-wide association studies explain only 11% of its 47% total estimated heritability. Graph representations provide an intuitive and meaningful way to relate concepts across diverse data sources and address fundamental sparsity and dimensionality challenges with multi-omics data analysis. Here we present DRIVE-KG (Disease Risk Inference and Variant Exploration-Knowledge Graph), which uses a heterogeneous graph representation to integrate biological data from multi-omics datasets: dbSNP, NCBI Human Gene, Omics Pred, GTEx, and Open Targets. We drew directly from the knowledge captured in these data, using nodes to represent genes, single nucleotide polymorphisms, proteins, and phenotypes, and edges to represent relationships between these concepts. We trained two models using DRIVE-KG: a link prediction model to suggest associations between SNPs and two pilot phenotypes (endometriosis and obesity), and a graph convolutional network (GCN) to classify patient-level endometriosis status. We conducted the patient-level classification using data from 1,441 Penn Medicine BioBank participants with gold standard chart-reviewed endometriosis status. The link prediction model uncovered 66 high-confidence (score ≥ 0.95) previously unreported SNP-endometriosis associations. Many of these variants were linked to obesity/body mass index traits (24.2%), lipid metabolism (6%), and depressive disorders (4.5%), showing agreement with emerging hypotheses about endometriosis etiology. In contrast, 11% of the 149 high confidence, candidate SNP-obesity associations (score ≥ 0.9888) were in LD with known obesity associations. The GCN to classify patient endometriosis status had an AUPRC of 0.738 compared to 0.679 for a genetic risk score. Despite this moderate improvement, we found that the GCN learned meaningful stratification of underlying adenomyosis signal and severe grades of endometriosis. We have demonstrated that heterogeneous integration of multi-omics data is valuable for diverse downstream tasks-including discovery and clinical prediction-particularly for understudied diseases where traditional genomic approaches are insufficient.",
+    "doi": "10.1142/9789819824755_0060",
+    "pmid": "41758188",
+    "pmcid": "PMC12952675"
   },
   {
     "title": "Enhancing Molecular Representation Learning through the Combination of 3D and 2D Graph Machine Learning",
@@ -86,7 +219,9 @@
     "fa": true,
     "ca": true,
     "pdf": "/papers/pdfs/jmir-2024-1-e46777.pdf",
-    "abstract": "Background: As global populations age and become susceptible to neurodegenerative illnesses, new therapies for Alzheimer disease (AD) are urgently needed. Existing data resources for drug discovery and repurposing fail to capture relationships central to the disease’s etiology and response to drugs. Objective: We designed the Alzheimer’s Knowledge Base (AlzKB) to alleviate this need by providing a comprehensive knowledge representation of AD etiology and candidate therapeutics. Methods: We designed the AlzKB as a large, heterogeneous graph knowledge base assembled using 22 diverse external data sources describing biological and pharmaceutical entities at different levels of organization (eg, chemicals, genes, anatomy, and diseases). AlzKB uses a Web Ontology Language 2 ontology to enforce semantic consistency and allow for ontological inference. We provide a public version of AlzKB and allow users to run and modify local versions of the knowledge base. Results: AlzKB is freely available on the web and currently contains 118,902 entities with 1,309,527 relationships between those entities. To demonstrate its value, we used graph data science and machine learning to (1) propose new therapeutic targets based on similarities of AD to Parkinson disease and (2) repurpose existing drugs that may treat AD. For each use case, AlzKB recovers known therapeutic associations while proposing biologically plausible new ones. Conclusions: AlzKB is a new, publicly available knowledge resource that enables researchers to discover complex translational associations for AD drug discovery. Through 2 use cases, we show that it is a valuable tool for proposing novel therapeutic hypotheses based on public biomedical knowledge."
+    "abstract": "Background: As global populations age and become susceptible to neurodegenerative illnesses, new therapies for Alzheimer disease (AD) are urgently needed. Existing data resources for drug discovery and repurposing fail to capture relationships central to the disease’s etiology and response to drugs. Objective: We designed the Alzheimer’s Knowledge Base (AlzKB) to alleviate this need by providing a comprehensive knowledge representation of AD etiology and candidate therapeutics. Methods: We designed the AlzKB as a large, heterogeneous graph knowledge base assembled using 22 diverse external data sources describing biological and pharmaceutical entities at different levels of organization (eg, chemicals, genes, anatomy, and diseases). AlzKB uses a Web Ontology Language 2 ontology to enforce semantic consistency and allow for ontological inference. We provide a public version of AlzKB and allow users to run and modify local versions of the knowledge base. Results: AlzKB is freely available on the web and currently contains 118,902 entities with 1,309,527 relationships between those entities. To demonstrate its value, we used graph data science and machine learning to (1) propose new therapeutic targets based on similarities of AD to Parkinson disease and (2) repurpose existing drugs that may treat AD. For each use case, AlzKB recovers known therapeutic associations while proposing biologically plausible new ones. Conclusions: AlzKB is a new, publicly available knowledge resource that enables researchers to discover complex translational associations for AD drug discovery. Through 2 use cases, we show that it is a valuable tool for proposing novel therapeutic hypotheses based on public biomedical knowledge.",
+    "pmcid": "PMC11066745",
+    "month": "April"
   },
   {
     "title": "Knowledge Graph Aids Comprehensive Explanation of Drug and Chemical Toxicity",
@@ -113,7 +248,8 @@
     "fa": true,
     "pmid": "25592479",
     "doi": "10.1016/j.jbi.2015.01.002",
-    "abstract": "The characterization of complex diseases remains a great challenge for biomedical researchers due to the myriad interactions of genetic and environmental factors. Network medicine approaches strive to accommodate these factors holistically. Phylogenomic techniques that can leverage available genomic data may provide an evolutionary perspective that may elucidate knowledge for gene networks of complex diseases and provide another source of information for network medicine approaches. Here, an automated method is presented that leverages publicly available genomic data and phylogenomic techniques, resulting in a gene network. The potential of approach is demonstrated based on a case study of nine genes associated with Alzheimer Disease, a complex neurodegenerative syndrome. The developed technique, which is incorporated into an update to a previously described Perl script called \"ASAP,\" was implemented through a suite of Ruby scripts entitled \"ASAP2,\" first compiles a list of sequence-similarity based orthologues using PSI-BLAST and a recursive NCBI BLAST+ search strategy, then constructs maximum parsimony phylogenetic trees for each set of nucleotide and protein sequences, and calculates phylogenetic metrics (Incongruence Length Difference between orthologue sets, partitioned Bremer support values, combined branch scores, and Robinson-Foulds distance) to provide an empirical assessment of evolutionary conservation within a given genetic network. In addition to the individual phylogenetic metrics, ASAP2 provides results in a way that can be used to generate a gene network that represents evolutionary similarity based on topological similarity (the Robinson-Foulds distance). The results of this study demonstrate the potential for using phylogenomic approaches that enable the study of multiple genes simultaneously to provide insights about potential gene relationships that can be studied within a network medicine framework that may not have been apparent using traditional, single-gene methods. Furthermore, the results provide an initial integrated evolutionary history of an Alzheimer Disease gene network and identify potentially important co-evolutionary clustering that may warrant further investigation."
+    "abstract": "The characterization of complex diseases remains a great challenge for biomedical researchers due to the myriad interactions of genetic and environmental factors. Network medicine approaches strive to accommodate these factors holistically. Phylogenomic techniques that can leverage available genomic data may provide an evolutionary perspective that may elucidate knowledge for gene networks of complex diseases and provide another source of information for network medicine approaches. Here, an automated method is presented that leverages publicly available genomic data and phylogenomic techniques, resulting in a gene network. The potential of approach is demonstrated based on a case study of nine genes associated with Alzheimer Disease, a complex neurodegenerative syndrome. The developed technique, which is incorporated into an update to a previously described Perl script called \"ASAP,\" was implemented through a suite of Ruby scripts entitled \"ASAP2,\" first compiles a list of sequence-similarity based orthologues using PSI-BLAST and a recursive NCBI BLAST+ search strategy, then constructs maximum parsimony phylogenetic trees for each set of nucleotide and protein sequences, and calculates phylogenetic metrics (Incongruence Length Difference between orthologue sets, partitioned Bremer support values, combined branch scores, and Robinson-Foulds distance) to provide an empirical assessment of evolutionary conservation within a given genetic network. In addition to the individual phylogenetic metrics, ASAP2 provides results in a way that can be used to generate a gene network that represents evolutionary similarity based on topological similarity (the Robinson-Foulds distance). The results of this study demonstrate the potential for using phylogenomic approaches that enable the study of multiple genes simultaneously to provide insights about potential gene relationships that can be studied within a network medicine framework that may not have been apparent using traditional, single-gene methods. Furthermore, the results provide an initial integrated evolutionary history of an Alzheimer Disease gene network and identify potentially important co-evolutionary clustering that may warrant further investigation.",
+    "pmcid": "PMC13422749"
   },
   {
     "title": "VenomKB, a new knowledge base for facilitating the validation of putative venom therapies",
@@ -126,7 +262,9 @@
     "pmcid": "PMC4658572",
     "fa": true,
     "pmid": "26601758",
-    "abstract": "Animal venoms have been used for therapeutic purposes since the dawn of recorded history. Only a small fraction, however, have been tested for pharmaceutical utility. Modern computational methods enable the systematic exploration of novel therapeutic uses for venom compounds. Unfortunately, there is currently no comprehensive resource describing the clinical effects of venoms to support this computational analysis. We present VenomKB, a new publicly accessible knowledge base and website that aims to act as a repository for emerging and putative venom therapies. Presently, it consists of three database tables: (1) Manually curated records of putative venom therapies supported by scientific literature, (2) automatically parsed MEDLINE articles describing compounds that may be venom derived, and their effects on the human body, and (3) automatically retrieved records from the new Semantic Medline resource that describe the effects of venom compounds on mammalian anatomy. Data from VenomKB may be selectively retrieved in a variety of popular data formats, are open-source, and will be continually updated as venom therapies become better understood."
+    "abstract": "Animal venoms have been used for therapeutic purposes since the dawn of recorded history. Only a small fraction, however, have been tested for pharmaceutical utility. Modern computational methods enable the systematic exploration of novel therapeutic uses for venom compounds. Unfortunately, there is currently no comprehensive resource describing the clinical effects of venoms to support this computational analysis. We present VenomKB, a new publicly accessible knowledge base and website that aims to act as a repository for emerging and putative venom therapies. Presently, it consists of three database tables: (1) Manually curated records of putative venom therapies supported by scientific literature, (2) automatically parsed MEDLINE articles describing compounds that may be venom derived, and their effects on the human body, and (3) automatically retrieved records from the new Semantic Medline resource that describe the effects of venom compounds on mammalian anatomy. Data from VenomKB may be selectively retrieved in a variety of popular data formats, are open-source, and will be continually updated as venom therapies become better understood.",
+    "doi": "10.1038/sdata.2015.65",
+    "issue": "1"
   },
   {
     "title": "Using a Novel Ontology to Inform the Discovery of Therapeutic Peptides from Animal Venoms",
@@ -165,7 +303,8 @@
     "pmcid": "PMC7528347",
     "pmid": "32998684",
     "doi": "10.1186/s12859-020-03755-4",
-    "abstract": "Background: A typical task in bioinformatics consists of identifying which features are associated with a target outcome of interest and building a predictive model. Automated machine learning (AutoML) systems such as the Tree-based Pipeline Optimization Tool (TPOT) constitute an appealing approach to this end. However, in biomedical data, there are often baseline characteristics of the subjects in a study or batch effects that need to be adjusted for in order to better isolate the effects of the features of interest on the target. Thus, the ability to perform covariate adjustments becomes particularly important for applications of AutoML to biomedical big data analysis. Results: We developed an approach to adjust for covariates affecting features and/or target in TPOT. Our approach is based on regressing out the covariates in a manner that avoids 'leakage' during the cross-validation training procedure. We describe applications of this approach to toxicogenomics and schizophrenia gene expression data sets. The TPOT extensions discussed in this work are available at https://github.com/EpistasisLab/tpot/tree/v0.11.1-resAdj. Conclusions: In this work, we address an important need in the context of AutoML, which is particularly crucial for applications to bioinformatics and medical informatics, namely covariate adjustments. To this end we present a substantial extension of TPOT, a genetic programming based AutoML approach. We show the utility of this extension by applications to large toxicogenomics and differential gene expression data. The method is generally applicable in many other scenarios from the biomedical field. Keywords: AutoML; Covariate adjustment; Feature importance; Genetic programming; Pathways."
+    "abstract": "Background: A typical task in bioinformatics consists of identifying which features are associated with a target outcome of interest and building a predictive model. Automated machine learning (AutoML) systems such as the Tree-based Pipeline Optimization Tool (TPOT) constitute an appealing approach to this end. However, in biomedical data, there are often baseline characteristics of the subjects in a study or batch effects that need to be adjusted for in order to better isolate the effects of the features of interest on the target. Thus, the ability to perform covariate adjustments becomes particularly important for applications of AutoML to biomedical big data analysis. Results: We developed an approach to adjust for covariates affecting features and/or target in TPOT. Our approach is based on regressing out the covariates in a manner that avoids 'leakage' during the cross-validation training procedure. We describe applications of this approach to toxicogenomics and schizophrenia gene expression data sets. The TPOT extensions discussed in this work are available at https://github.com/EpistasisLab/tpot/tree/v0.11.1-resAdj. Conclusions: In this work, we address an important need in the context of AutoML, which is particularly crucial for applications to bioinformatics and medical informatics, namely covariate adjustments. To this end we present a substantial extension of TPOT, a genetic programming based AutoML approach. We show the utility of this extension by applications to large toxicogenomics and differential gene expression data. The method is generally applicable in many other scenarios from the biomedical field. Keywords: AutoML; Covariate adjustment; Feature importance; Genetic programming; Pathways.",
+    "issue": "1"
   },
   {
     "title": "TPOT-NN: Augmenting tree-based automated machine learning with neural network estimators",
@@ -177,7 +316,10 @@
     "month": "March",
     "fa": true,
     "doi": "10.1007/s10710-021-09401-z",
-    "abstract": "Automated machine learning (AutoML) and artificial neural networks (ANNs) have revolutionized the field of artificial intelligence by yielding incredibly high-performing models to solve a myriad of inductive learning tasks. In spite of their successes, little guidance exists on when to use one versus the other. Furthermore, relatively few tools exist that allow the integration of both AutoML and ANNs in the same analysis to yield results combining both of their strengths. Here, we present TPOT-NN—a new extension to the tree-based AutoML software TPOT—and use it to explore the behavior of automated machine learning augmented with neural network estimators (AutoML+NN), particularly when compared to non-NN AutoML in the context of simple binary classification on a number of public benchmark datasets. Our observations suggest that TPOT-NN is an effective tool that achieves greater classification accuracy than standard tree-based AutoML on some datasets, with no loss in accuracy on others. We also provide preliminary guidelines for performing AutoML+NN analyses, and recommend possible future directions for AutoML+NN methods research, especially in the context of TPOT."
+    "abstract": "Automated machine learning (AutoML) and artificial neural networks (ANNs) have revolutionized the field of artificial intelligence by yielding incredibly high-performing models to solve a myriad of inductive learning tasks. In spite of their successes, little guidance exists on when to use one versus the other. Furthermore, relatively few tools exist that allow the integration of both AutoML and ANNs in the same analysis to yield results combining both of their strengths. Here, we present TPOT-NN—a new extension to the tree-based AutoML software TPOT—and use it to explore the behavior of automated machine learning augmented with neural network estimators (AutoML+NN), particularly when compared to non-NN AutoML in the context of simple binary classification on a number of public benchmark datasets. Our observations suggest that TPOT-NN is an effective tool that achieves greater classification accuracy than standard tree-based AutoML on some datasets, with no loss in accuracy on others. We also provide preliminary guidelines for performing AutoML+NN analyses, and recommend possible future directions for AutoML+NN methods research, especially in the context of TPOT.",
+    "pmid": "40771181",
+    "pmcid": "PMC12327408",
+    "issue": "2"
   },
   {
     "title": "Improving QSAR Modeling for Predictive Toxicology using Publicly Aggregated Semantic Graph Data and Graph Neural Networks",
@@ -189,8 +331,8 @@
     "month": "January",
     "pmcid": "PMC8714189",
     "fa": true,
-    "pmid": "34677586",
-    "doi": "10.1093/bioinformatics/btab727",
+    "pmid": "34890148",
+    "doi": "10.1142/9789811250477_0018",
     "abstract": "Quantitative Structure-Activity Relationship (QSAR) modeling is a common computational technique for predicting chemical toxicity, but a lack of new methodological innovations has impeded QSAR performance on many tasks. We show that contemporary QSAR modeling for predictive toxicology can be substantially improved by incorporating semantic graph data aggregated from open-access public databases, and analyzing those data in the context of graph neural networks (GNNs). Furthermore, we introspect the GNNs to demonstrate how they can lead to more interpretable applications of QSAR, and use ablation analysis to explore the contribution of different data elements to the final models' performance."
   },
   {
@@ -203,6 +345,8 @@
     "year": 2022,
     "month": "February",
     "pmcid": "PMC8756190",
+    "pmid": "34677586",
+    "doi": "10.1093/bioinformatics/btab727",
     "fa": true,
     "abstract": "Motivation: Novel machine learning and statistical modeling studies rely on standardized comparisons to existing methods using well-studied benchmark datasets. Few tools exist that provide rapid access to many of these datasets through a standardized, user-friendly interface that integrates well with popular data science workflows. Results: This release of PMLB (Penn Machine Learning Benchmarks) provides the largest collection of diverse, public benchmark datasets for evaluating new machine learning and data science methods aggregated in one location. v1.0 introduces a number of critical improvements developed following discussions with the open-source community. Availability and implementation: PMLB is available at https://github.com/EpistasisLab/pmlb. Python and R interfaces for PMLB can be installed through the Python Package Index and Comprehensive R Archive Network, respectively."
   },
@@ -232,7 +376,8 @@
     "pmid": "36124309",
     "doi": "10.1016/j.patter.2022.100565",
     "pmcid": "PMC9481960",
-    "abstract": "In drug development, a major reason for attrition is the lack of understanding of cellular mechanisms governing drug toxicity. The black-box nature of conventional classification models has limited their utility in identifying toxicity pathways. Here we developed DTox (deep learning for toxicology), an interpretation framework for knowledge-guided neural networks, which can predict compound response to toxicity assays and infer toxicity pathways of individual compounds. We demonstrate that DTox can achieve the same level of predictive performance as conventional models with a significant improvement in interpretability. Using DTox, we were able to rediscover mechanisms of transcription activation by three nuclear receptors, recapitulate cellular activities induced by aromatase inhibitors and pregnane X receptor (PXR) agonists, and differentiate distinctive mechanisms leading to HepG2 cytotoxicity. Virtual screening by DTox revealed that compounds with predicted cytotoxicity are at higher risk for clinical hepatic phenotypes. In summary, DTox provides a framework for deciphering cellular mechanisms of toxicity in silico."
+    "abstract": "In drug development, a major reason for attrition is the lack of understanding of cellular mechanisms governing drug toxicity. The black-box nature of conventional classification models has limited their utility in identifying toxicity pathways. Here we developed DTox (deep learning for toxicology), an interpretation framework for knowledge-guided neural networks, which can predict compound response to toxicity assays and infer toxicity pathways of individual compounds. We demonstrate that DTox can achieve the same level of predictive performance as conventional models with a significant improvement in interpretability. Using DTox, we were able to rediscover mechanisms of transcription activation by three nuclear receptors, recapitulate cellular activities induced by aromatase inhibitors and pregnane X receptor (PXR) agonists, and differentiate distinctive mechanisms leading to HepG2 cytotoxicity. Virtual screening by DTox revealed that compounds with predicted cytotoxicity are at higher risk for clinical hepatic phenotypes. In summary, DTox provides a framework for deciphering cellular mechanisms of toxicity in silico.",
+    "pages": "100565"
   },
   {
     "title": "Exploring genetic influences on adverse outcome pathways using heuristic simulation and graph data science",
@@ -318,7 +463,8 @@
     "pmid": "38723657",
     "doi": "10.1146/annurev-biodatasci-122220-115746",
     "pmcid": "PMC11571052",
-    "abstract": "The progress of precision medicine research hinges on the gathering and analysis of extensive and diverse clinical datasets. With the continued expansion of modalities, scales, and sources of clinical datasets, it becomes imperative to devise methods for aggregating information from these varied sources to achieve a comprehensive understanding of diseases. In this review, we describe two important approaches for the analysis of diverse clinical datasets, namely the centralized model and federated model. We compare and contrast the strengths and weaknesses inherent in each model and present recent progress in methodologies and their associated challenges. Finally, we present an outlook on the opportunities that both models hold for the future analysis of clinical data."
+    "abstract": "The progress of precision medicine research hinges on the gathering and analysis of extensive and diverse clinical datasets. With the continued expansion of modalities, scales, and sources of clinical datasets, it becomes imperative to devise methods for aggregating information from these varied sources to achieve a comprehensive understanding of diseases. In this review, we describe two important approaches for the analysis of diverse clinical datasets, namely the centralized model and federated model. We compare and contrast the strengths and weaknesses inherent in each model and present recent progress in methodologies and their associated challenges. Finally, we present an outlook on the opportunities that both models hold for the future analysis of clinical data.",
+    "issue": "1"
   },
   {
     "title": "Network-based analyses of multiomics data in biomedicine",
@@ -330,7 +476,9 @@
     "doi": "10.1186/s13040-025-00452-x",
     "pmid": "40426270",
     "pmcid": "PMC12117783",
-    "abstract": "Network representations of data are designed to encode relationships between concepts as sets of edges between nodes. Human biology is inherently complex and is represented by data that often exists in a hierarchical nature. One canonical example is the relationship that exists within and between various -omics datasets, including genomics, transcriptomics, and proteomics, among others. Encoding such data in a network-based or graph-based representation allows the explicit incorporation of such relationships into various biomedical big data tasks, including (but not limited to) disease subtyping, interaction prediction, biomarker identification, and patient classification. This review will present various existing approaches in using network representations and analysis of data in multiomics in the framework of deep learning and machine learning approaches, subdivided into supervised and unsupervised approaches, to identify benefits and drawbacks of various approaches as well as the possible next steps for the field."
+    "abstract": "Network representations of data are designed to encode relationships between concepts as sets of edges between nodes. Human biology is inherently complex and is represented by data that often exists in a hierarchical nature. One canonical example is the relationship that exists within and between various -omics datasets, including genomics, transcriptomics, and proteomics, among others. Encoding such data in a network-based or graph-based representation allows the explicit incorporation of such relationships into various biomedical big data tasks, including (but not limited to) disease subtyping, interaction prediction, biomarker identification, and patient classification. This review will present various existing approaches in using network representations and analysis of data in multiomics in the framework of deep learning and machine learning approaches, subdivided into supervised and unsupervised approaches, to identify benefits and drawbacks of various approaches as well as the possible next steps for the field.",
+    "issue": "1",
+    "pages": "37"
   },
   {
     "title": "Ten simple rules for writing a paper about scientific software",
@@ -345,7 +493,8 @@
     "ca": true,
     "pmid": "33180774",
     "doi": "10.1371/journal.pcbi.1008390",
-    "abstract": "Papers describing software are an important part of computational fields of scientific research. These “software papers” are unique in a number of ways, and they require special consideration to improve their impact on the scientific community and their efficacy at conveying important information. Here, we discuss 10 specific rules for writing software papers, covering some of the different scenarios and publication types that might be encountered, and important questions from which all computational researchers would benefit by asking along the way."
+    "abstract": "Papers describing software are an important part of computational fields of scientific research. These “software papers” are unique in a number of ways, and they require special consideration to improve their impact on the scientific community and their efficacy at conveying important information. Here, we discuss 10 specific rules for writing software papers, covering some of the different scenarios and publication types that might be encountered, and important questions from which all computational researchers would benefit by asking along the way.",
+    "issue": "11"
   },
   {
     "title": "Omics Methods in Toxins Research-A Toolkit to Drive the Future of Scientific Inquiry",
@@ -361,7 +510,8 @@
     "la": true,
     "ca": true,
     "pmid": "36356011",
-    "doi": "10.3390/toxins14110761"
+    "doi": "10.3390/toxins14110761",
+    "abstract": "A major trend in biomedical research has been an ideological shift away from studying individual components of an organism or biological process in isolation, and towards how those components function collectively, forming the basis of the field now known as systems biology [...]"
   },
   {
     "title": "Session Introduction: AI and Machine Learning in Clinical Medicine: Generative and Interactive Systems at the Human-Machine Interface",
