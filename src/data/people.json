@@ -52,29 +52,34 @@
     },
     {
       "name": "Ananya Rajagopalan",
-      "program": "PhD Student in Genomics and Computational Biology (co-advised by Shefali Setia-Verma)",
+      "program": "PhD Candidate in Genomics and Computational Biology (co-advised by Shefali Setia-Verma)",
       "research": "Research focus: Maternal health, integrating clinical and genetic data, machine learning.",
       "image": "/images/people/rajagopalan.png"
     },
     {
       "name": "Nia Abdurezak",
-      "program": "PhD Student in Genomics and Computational Biology",
+      "program": "PhD Candidate in Genomics and Computational Biology",
       "research": "Research focus: Informatics of autoimmune disease, drug adverse events, machine learning.",
       "image": "/images/people/abdurezak.jpg"
     },
     {
       "name": "Heran Russom",
-      "program": "PhD Rotation Student in Genomics and Computational Biology",
+      "program": "PhD Student in Genomics and Computational Biology",
       "research": "Research focus: Graph representation learning, clinical informatics.",
       "image": "/images/people/russom.jpg"
-    },
-    {
-      "name": "Andrew Zolensky",
-      "program": "PhD Student in Genomics and Computational Biology",
-      "research": "Research focus: Graph representation learning, clinical informatics."
     }
   ],
   "alumni": [
+    {
+      "name": "Patience O'Reilly",
+      "year": "2026",
+      "currentPosition": "Undergraduate Student at UMass Amherst"
+    },
+    {
+      "name": "Andrew Zolensky",
+      "year": "2025",
+      "currentPosition": "PhD Student in Genomics and Computational Biology at UPenn"
+    },
     {
       "name": "Tianqi Shang",
       "year": "2025",
@@ -83,7 +88,7 @@
     {
       "name": "Giuseppe Albi, PhD",
       "year": "2024",
-      "currentPosition": "Graduate Research Fellow; Università di Pavia, Pavia, Italy"
+      "currentPosition": "Postdoctoral Researcher; Università di Pavia, Pavia, Italy"
     },
     {
       "name": "Sophie Kearney",
