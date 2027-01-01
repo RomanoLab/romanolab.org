@@ -23,75 +23,69 @@ function getUniqueAuthors(publications) {
 }
 
 const uniqueAuthorsCount = getUniqueAuthors(publications);
+
+// Group by year, newest first, then by month within each year
+const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+const monthIndex = (pub) => months.indexOf(String(pub.month ?? "").slice(0, 3).toLowerCase());
+const years = [...new Set(publications.map((pub) => Number(pub.year)))]
+  .sort((a, b) => b - a)
+  .map((year) => ({
+    year,
+    pubs: publications
+      .filter((pub) => Number(pub.year) === year)
+      .sort((a, b) => monthIndex(b) - monthIndex(a)),
+  }));
+
+const piRoles = [
+  ["fa", "FA", "PI is first author"],
+  ["la", "LA", "PI is last author"],
+  ["ca", "CA", "PI is corresponding author"],
+];
 ---
 
-<Layout title="Publications - Romano Lab">
+<Layout title="Publications - The Romano Lab">
   <h1>Research Publications</h1>
-  
-  <h3>Publication statistics</h3>
-  <div class="pub-stats">
-    <div class="stat">
-      <strong>{publications.length}</strong>
-      <span>Total Publications</span>
-    </div>
-    <div class="stat">
-      <strong>{uniqueAuthorsCount}</strong>
-      <span>Unique Authors</span>
-    </div>
+
+  <div class="pub-intro">
+    <p>
+      {publications.length} peer-reviewed publications with {uniqueAuthorsCount} unique authors, newest first.
+    </p>
+    <p class="meta">
+      Dr. Romano's role: <span class="pi-role">FA</span> first author, <span class="pi-role">LA</span> last author, <span class="pi-role">CA</span> corresponding author.
+    </p>
   </div>
-  
-  <h3>All Peer-Reviewed Publications (newest first)</h3>
-  <section class="publications-list">
-    {publications
-      .sort((a, b) => b.year - a.year)
-      .map((pub) => (
-        <article class="publication">
-          <h3>{pub.title}</h3>
-          <p class="authors">
-            {pub.authors}
-            {pub.fa && (
-              <span class="fa-symbol" title="PI is first author">FA</span>
-            )}
-            {pub.la && (
-              <span class="la-symbol" title="PI is last author">LA</span>
-            )}
-            {pub.ca && (
-              <span class="ca-symbol" title="PI is corresponding author">CA</span>
-            )}
-          </p>
-          <p class="journal">
-            <em>{pub.journal}</em>{pub.volume && `, ${pub.volume}`}{pub.pages && `, ${pub.pages}`}({pub.year})
-          </p>
-          <p class="links">
-            {pub.doi && (
-              <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener">DOI</a>
-            )}
-            {pub.pmid && (
-              <>
-                {pub.doi && ' | '}
-                <a href={`https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/`} target="_blank" rel="noopener">PubMed</a>
-              </>
-            )}
-            {pub.pmcid && (
-              <>
-                {(pub.doi || pub.pmid) && ' | '}
-                <a href={`https://www.ncbi.nlm.nih.gov/pmc/articles/${pub.pmcid}/`} target="_blank" rel="noopener">PMC</a>
-              </>
-            )}
-            {pub.pdf && (
-              <>
-                {(pub.doi || pub.pmid || pub.pmcid) && ' | '}
-                <a href={pub.pdf} target="_blank" rel="noopener">PDF</a>
-              </>
-            )}
-          </p>
-          {pub.abstract && (
-            <details class="abstract">
-              <summary>Abstract</summary>
-              <p>{pub.abstract}</p>
-            </details>
-          )}
-        </article>
-      ))}
-  </section>
+
+  {years.map(({ year, pubs }) => (
+    <section class="split pub-year">
+      <h2>{year}</h2>
+      <div>
+        {pubs.map((pub) => (
+          <article class="publication">
+            <h3>{pub.title}</h3>
+            <p>
+              {pub.authors}
+              {piRoles.filter(([key]) => pub[key]).map(([, label, title]) => (
+                <Fragment>{" "}<span class="pi-role" title={title}>{label}</span></Fragment>
+              ))}
+            </p>
+            <div class="pub-meta">
+              <em>{pub.journal}</em>{pub.volume && `, ${pub.volume}`}{pub.pages && `, ${pub.pages}`}
+              <span class="pub-links">
+                {pub.doi && <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener">DOI</a>}
+                {pub.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/`} target="_blank" rel="noopener">PubMed</a>}
+                {pub.pmcid && <a href={`https://www.ncbi.nlm.nih.gov/pmc/articles/${pub.pmcid}/`} target="_blank" rel="noopener">PMC</a>}
+                {pub.pdf && <a href={pub.pdf} target="_blank" rel="noopener">PDF</a>}
+              </span>
+              {pub.abstract && (
+                <details class="abstract">
+                  <summary>Abstract</summary>
+                  <p>{pub.abstract}</p>
+                </details>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
 </Layout>

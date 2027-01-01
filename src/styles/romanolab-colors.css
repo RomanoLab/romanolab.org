@@ -1,0 +1,41 @@
+/* Romano Lab colors. v1.0, 2027-01-01. */
+:root {
+  /* logo */
+  --rl-penn-blue: #011F5B;      /* PMS 288, CMYK 100 65 0 30 */
+  --rl-penn-red: #990000;       /* PMS 201, CMYK 0 100 65 34 */
+  --rl-penn-blue-25: #C0C7D6;   /* faded bonds on light backgrounds */
+  --rl-muted-blue: #627191;     /* faded bonds on Penn Blue */
+  --rl-light-blue: #B1CFE7;     /* nodes and descriptor on Penn Blue */
+  --rl-slate: #4A5570;          /* descriptor on light backgrounds */
+  --rl-text: #1A1F2B;           /* body text */
+
+  /* figures: categorical, assign in this order */
+  --rl-cat-1: #2F64B8;
+  --rl-cat-2: #C1272D;
+  --rl-cat-3: #D99A00;
+  --rl-cat-4: #4C90C9;
+  --rl-cat-5: #E07020;
+  --rl-cat-6: #00968C;
+  --rl-cat-7: #7051C8;
+  --rl-cat-8: #3E8E41;
+
+  /* figures: sequential, light to dark */
+  --rl-seq-1: #E4EAF5;
+  --rl-seq-2: #BAC6DB;
+  --rl-seq-3: #92A3C1;
+  --rl-seq-4: #6B81A8;
+  --rl-seq-5: #46608E;
+  --rl-seq-6: #234075;
+  --rl-seq-7: #011F5B;
+
+  /* figures: diverging, gray midpoint */
+  --rl-div-1: #2A4D8D;
+  --rl-div-2: #5A78AD;
+  --rl-div-3: #8DA4CD;
+  --rl-div-4: #C3D2EC;
+  --rl-div-5: #EFEFEF;
+  --rl-div-6: #E9C8C3;
+  --rl-div-7: #D38F85;
+  --rl-div-8: #B85649;
+  --rl-div-9: #990000;
+}
