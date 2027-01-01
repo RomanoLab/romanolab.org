@@ -16,6 +16,8 @@
     --font-sans: "CMU Sans Serif", "PT Sans", Arial, sans-serif;
     --font-mono: "CMU Typewriter Text", "Courier Prime", monospace;
 
+    --page-width: 1120px;
+
     /* Light pages */
     --color-bg: #ffffff;
     --color-surface: #f5f7fa;
@@ -94,7 +96,7 @@ footer :focus-visible {
 }
 
 .school-bar-inner {
-    max-width: 1200px;
+    max-width: var(--page-width);
     margin: 0 auto;
     padding: 0.75rem 2rem;
 }
@@ -116,7 +118,7 @@ footer :focus-visible {
 }
 
 .nav-container {
-    max-width: 1200px;
+    max-width: var(--page-width);
     margin: 0 auto;
     padding: 1.25rem 2rem;
     display: flex;
@@ -174,7 +176,7 @@ footer :focus-visible {
 
 main {
     flex: 1;
-    max-width: 1200px;
+    max-width: var(--page-width);
     margin: 0 auto;
     padding: 2rem;
     width: 100%;
@@ -190,7 +192,7 @@ footer {
 }
 
 .footer-container {
-    max-width: 1200px;
+    max-width: var(--page-width);
     margin: 0 auto;
     padding: 0 2rem;
     display: flex;
@@ -236,7 +238,7 @@ h1 {
     font-family: var(--font-title);
     font-size: clamp(34px, 5vw, 40px);
     font-weight: 600;
-    margin: 1rem 0 1.5rem;
+    margin: 1rem 0;
 }
 
 h2 {
@@ -276,14 +278,23 @@ hr {
     margin: 2rem 0;
 }
 
-/* ========== Section Headers ========== */
+/* ========== Page Sections ========== */
 
+.lead {
+    font-size: 20px;
+    margin-bottom: 2.5rem;
+}
+
+.section {
+    margin: 3.5rem 0;
+}
+
+/* Section heading with a rule that fills the rest of the line */
 .section-header {
-    margin-top: 3rem;
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    margin-bottom: 2rem;
+    margin: 0 0 1.5rem;
 }
 
 .section-header h2 {
@@ -296,6 +307,31 @@ hr {
     background: var(--color-border);
 }
 
+/* Label on the left, content on the right; stacks on phones */
+.split {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 0.75rem 2.5rem;
+}
+
+.split + .split {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.split > h2,
+.split > h3,
+.split > :first-child > :first-child,
+.split > :last-child > :first-child {
+    margin-top: 0;
+}
+
+.meta {
+    font-size: 15px;
+    color: var(--color-muted);
+}
+
 /* ========== Hero Section ========== */
 
 /* Full-width Penn Blue band that continues the lab bar */
@@ -305,7 +341,7 @@ hr {
 }
 
 .hero-inner {
-    max-width: 1200px;
+    max-width: var(--page-width);
     margin: 0 auto;
     padding: 2rem 2rem 3.5rem;
     display: grid;
@@ -376,24 +412,19 @@ hr {
 
 /* ========== Cards ========== */
 
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5rem;
+}
+
 .card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 4px;
-    padding: 2rem;
-    transition: all 0.3s ease;
-}
-
-.card:hover {
-    background: var(--color-surface-hover);
-    border-color: var(--color-border-hover);
-}
-
-.card-number {
-    font-size: 0.75rem;
-    color: var(--color-primary);
-    font-weight: 700;
-    margin-bottom: 1rem;
 }
 
 .card h3 {
@@ -401,363 +432,217 @@ hr {
 }
 
 .card p {
-    font-size: 15px;
-    color: var(--color-muted);
-    margin: 0 0 1.5rem;
-    line-height: 1.6;
+    margin: 0 0 1.25rem;
 }
 
+/* Links line up along the bottom of a row of cards */
 .card-link {
-    font-size: 15px;
-    color: var(--color-primary);
-    text-decoration: none;
+    margin-top: auto;
     font-weight: 700;
 }
 
-.card-link:hover {
-    color: var(--color-primary-hover);
-}
+/* ========== People ========== */
 
-/* Card Grid */
-.card-grid {
+.profile {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.5rem;
-}
-
-/* ========== Stats ========== */
-
-.stats-row {
-    display: flex;
+    grid-template-columns: 180px minmax(0, 1fr);
     gap: 2rem;
-    margin: 2rem 0;
-    flex-wrap: wrap;
+    align-items: start;
 }
 
-.stat {
-    text-align: center;
-    padding: 1.5rem 2rem;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
-    flex: 1;
-    min-width: 120px;
+.profile h3,
+.person h3 {
+    margin: 0 0 0.35rem;
 }
 
-.stat-value {
-    display: block;
-    font-size: 2.5rem;
-    font-weight: 700;
+.profile img,
+.person img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.role {
+    font-style: italic;
     color: var(--color-primary);
-    line-height: 1;
-    margin-bottom: 0.5rem;
-}
-
-.stat-label {
-    font-size: 15px;
-    color: var(--color-muted);
-}
-
-.person-card p {
-    margin-inline: auto;
-}
-
-.contact-info h2 {
-    margin-top: 0;
-}
-
-/* ========== People Section ========== */
-
-.people-section {
-    margin: 3rem 0;
+    margin-bottom: 0.75rem;
 }
 
 .person-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 1.5rem;
-    margin-top: 2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 2.5rem;
 }
 
-.person-card {
-    text-align: center;
-    padding: 2.5rem 2rem;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
-    transition: all 0.3s ease;
-}
-
-.person-card:hover {
-    background: var(--color-surface-hover);
-    border-color: var(--color-border-hover);
-}
-
-.person-card img {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin: 0 auto 1.5rem auto;
-    display: block;
-    border: 3px solid var(--color-border);
-}
-
-.person-card h3 {
-    margin: 0.5rem 0 0.25rem 0;
-    font-size: 20px;
-}
-
-.person-card .title {
-    font-style: italic;
-    color: var(--color-primary);
-    font-size: 15px;
-    margin-bottom: 1rem;
-}
-
-.person-card p {
-    font-size: 15px;
-    color: var(--color-muted);
-}
-
-/* Alumni */
-.alumni-list {
-    margin-top: 2rem;
-}
-
-.alumni-item {
-    padding: 1rem 1.5rem;
-    border-bottom: 1px solid var(--color-border);
-    transition: background-color 0.2s ease;
-}
-
-.alumni-item:hover {
-    background: var(--color-surface);
-}
-
-.alumni-item:last-child {
-    border-bottom: none;
-}
-
-/* ========== Research Section ========== */
-
-.research-overview {
-    margin-bottom: 3rem;
-}
-
-.lead {
-    font-size: 20px;
-    color: var(--color-on-surface);
-    line-height: 1.5;
-    margin-bottom: 2rem;
-}
-
-.research-area {
-    margin: 3rem 0;
-    padding: 2.5rem 0;
-    border-bottom: 1px solid var(--color-border);
-}
-
-.research-area:last-child {
-    border-bottom: none;
-}
-
-.research-area h2 {
-    color: var(--color-primary);
-    margin-top: 0;
-}
-
-.area-content {
+.person {
     display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 2.5rem;
-    align-items: start;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
 }
 
-.area-image {
-    width: 100%;
-    border-radius: 4px;
-    border: 1px solid var(--color-border);
-    transition: all 0.3s ease;
-}
-
-.area-image:hover {
-    border-color: var(--color-border-hover);
-}
-
-.related-pubs {
-    margin-top: 2rem;
-    padding: 1.5rem;
-    border-radius: 4px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-}
-
-.related-pubs h4 {
-    margin-top: 0;
-    color: var(--color-primary);
+.person p {
     font-size: 15px;
+    margin-bottom: 0.35rem;
 }
 
-.related-pubs ul {
-    list-style: disc;
-    padding-left: 1.5rem;
-    margin: 0.5rem 0;
-    color: var(--color-muted);
-}
-
-/* Funding Section */
-.funding {
-    margin-top: 4rem;
-    padding: 2.5rem;
-    border-radius: 4px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-}
-
-.funding h2 {
-    margin-top: 0;
-}
-
-.funding h3 {
-    color: var(--color-primary);
-    margin-top: 2rem;
-}
-
-.funding ul {
+/* Rows of short facts: alumni and funding */
+.rows {
     list-style: none;
+    margin: 0;
     padding: 0;
-    margin: 1rem 0;
 }
 
-.funding li {
-    padding: 0.75rem 0;
+.rows li {
+    display: grid;
+    gap: 0.15rem 2rem;
+    padding: 0.7rem 0;
     border-bottom: 1px solid var(--color-border);
-    color: var(--color-on-surface);
 }
 
-.funding li:last-child {
+.rows li:first-child {
+    padding-top: 0;
+}
+
+.rows li:last-child {
     border-bottom: none;
+}
+
+.alumni li {
+    grid-template-columns: 13rem 4rem minmax(0, 1fr);
+}
+
+.grants li {
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.grants .meta {
+    grid-column: 1;
+}
+
+.grants .years {
+    grid-column: 2;
+    grid-row: 1;
 }
 
 .award-number {
     font-family: var(--font-mono);
-    font-size: 15px;
-    color: var(--color-muted);
 }
 
-/* ========== Publications Section ========== */
+/* ========== Research ========== */
 
-.pub-stats {
-    display: flex;
-    gap: 2rem;
-    margin: 2rem 0 3rem 0;
-    padding: 2rem;
-    background: var(--color-surface);
-    border-radius: 4px;
-    border: 1px solid var(--color-border);
+.area-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+    align-items: start;
 }
 
-.pub-stats .stat {
-    text-align: center;
-    flex: 1;
-    background: transparent;
-    border: none;
-    padding: 0;
+.area-text > p {
+    margin-top: 0;
 }
 
-.pub-stats .stat strong {
+.area-image {
     display: block;
-    font-size: 2.5rem;
-    color: var(--color-primary);
-    font-weight: 700;
-    margin-bottom: 0.25rem;
+    width: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
 }
 
-.pub-stats .stat span {
-    color: var(--color-muted);
+.related-pubs h3 {
+    font-size: 17px;
+    margin: 1.5rem 0 0.5rem;
+}
+
+.related-pubs ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     font-size: 15px;
 }
 
-.publications-list {
-    margin-top: 2rem;
+.related-pubs li {
+    margin-bottom: 0.6rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--color-border);
 }
 
-.publication {
-    margin: 1.25rem 0;
-    padding: 2rem;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
-    transition: all 0.2s ease;
+/* ========== Publications ========== */
+
+.pub-intro {
+    margin-bottom: 2.5rem;
 }
 
-.publication:hover {
-    border-color: var(--color-border-hover);
-    background: var(--color-surface-hover);
+.pub-year + .pub-year {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+}
+
+.pub-year {
+    grid-template-columns: 5rem minmax(0, 1fr);
+}
+
+.publication + .publication {
+    margin-top: 1.1rem;
 }
 
 .publication h3 {
-    margin: 0 0 0.75rem 0;
-    font-size: 20px;
-    line-height: 1.4;
-    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.35;
+    margin: 0;
 }
 
-.publication .authors {
-    margin: 0.5rem 0;
+.publication p {
     font-size: 15px;
-    color: var(--color-on-surface);
+    max-width: none;
+    margin: 0.1rem 0 0;
 }
 
-.publication .journal {
-    margin: 0.5rem 0;
+.pub-meta {
     font-size: 15px;
     color: var(--color-muted);
-    font-style: italic;
 }
 
-.publication .links {
-    margin: 1rem 0 0;
-    font-size: 15px;
+.pub-links {
+    margin-left: 0.5rem;
+    white-space: nowrap;
 }
 
-.publication .links a {
-    color: var(--color-primary);
-    text-decoration: none;
-    font-weight: 700;
-}
-
-.publication .links a:hover {
-    color: var(--color-primary-hover);
-}
-
-/* Author badges */
-.fa-symbol,
-.la-symbol,
-.ca-symbol {
+.pub-links a {
     display: inline-block;
-    margin-left: 0.35rem;
-    padding: 0 0.35rem;
-    font-size: 14px;
-    font-weight: 700;
-    border: 1px solid var(--color-primary);
-    border-radius: 4px;
-    color: var(--color-primary);
-    background: #fff;
-    cursor: help;
+    margin-right: 0.5rem;
 }
 
-/* Abstract toggle */
-.abstract {
-    margin-top: 1rem;
+/* PI author role: first, last or corresponding */
+.pi-role {
+    padding: 0 0.25rem;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    color: var(--color-primary);
+}
+
+/* Inline, so the toggle shares a line with the links and stays put when the
+   abstract opens below it */
+.abstract,
+.abstract summary {
+    display: inline;
 }
 
 .abstract summary {
     cursor: pointer;
-    font-weight: 700;
     color: var(--color-primary);
-    font-size: 15px;
+    white-space: nowrap;
+}
+
+.abstract summary::after {
+    content: " +";
+}
+
+.abstract[open] summary::after {
+    content: " \2212";
 }
 
 .abstract summary:hover {
@@ -765,91 +650,50 @@ hr {
 }
 
 .abstract p {
-    margin-top: 0.75rem;
-    line-height: 1.6;
-    font-size: 15px;
-    color: var(--color-muted);
-    padding: 1rem;
-    background: #fff;
-    border-radius: 4px;
-}
-
-/* ========== Contact Section ========== */
-
-.contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    margin: 2rem 0;
-}
-
-.contact-info,
-.opportunities {
-    padding: 2rem;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
-}
-
-.contact-item {
-    margin: 2rem 0;
-}
-
-.contact-item:first-child {
-    margin-top: 0;
-}
-
-.contact-item h3 {
-    color: var(--color-primary);
-    margin-bottom: 0.5rem;
-    font-size: 1rem;
-}
-
-.contact-item p {
-    margin: 0;
-    line-height: 1.6;
+    max-width: 80ch;
+    margin: 0.5rem 0 1.25rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--color-border);
     color: var(--color-on-surface);
 }
 
-.opportunities h2 {
+/* ========== Resources ========== */
+
+.resource-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: 0.5rem;
+}
+
+/* ========== Contact ========== */
+
+.contact-grid {
+    display: grid;
+    margin-top: 2rem;
+    grid-template-columns: 5fr 6fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.contact-grid h2 {
     margin-top: 0;
 }
 
-.opportunities h3 {
-    color: var(--color-primary);
-    margin-top: 2rem;
-    font-size: 1rem;
+.contact-grid h3 {
+    font-size: 17px;
+    margin: 1.25rem 0 0.25rem;
 }
 
-.opportunities p {
-    color: var(--color-muted);
-}
-
-.map-section {
-    margin: 3rem 0;
-}
-
-.map-section h2 {
-    margin-bottom: 1.5rem;
+.contact-grid p {
+    margin: 0;
 }
 
 .map-section iframe {
+    display: block;
+    border: 1px solid var(--color-border);
     border-radius: 4px;
-    border: 1px solid var(--color-border) !important;
-}
-
-/* ========== Utility Classes ========== */
-
-.text-center {
-    text-align: center;
-}
-
-.mb-2 {
-    margin-bottom: 2rem;
-}
-
-.mt-2 {
-    margin-top: 2rem;
+    margin-bottom: 0.5rem;
 }
 
 /* ========== Mobile Responsive ========== */
@@ -863,12 +707,10 @@ hr {
         min-height: 260px;
     }
 
-    .area-content {
-        grid-template-columns: 1fr;
-    }
-
-    .contact-grid {
-        grid-template-columns: 1fr;
+    .area-content,
+    .contact-grid,
+    .person-grid {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -917,14 +759,38 @@ hr {
         flex: 1;
         z-index: 610;
     }
+}
 
-    .stats-row {
-        flex-direction: column;
+@media (max-width: 640px) {
+    .split {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .pub-stats {
-        flex-direction: column;
-        gap: 1.5rem;
+    .profile {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .profile img {
+        width: 140px;
+    }
+
+    .person {
+        grid-template-columns: 88px minmax(0, 1fr);
+        gap: 1rem;
+        align-items: start;
+    }
+
+    .alumni li {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .alumni .meta:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .pub-links {
+        white-space: normal;
     }
 }
 

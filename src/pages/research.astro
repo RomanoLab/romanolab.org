@@ -9,74 +9,72 @@ const research = researchData.default;
 <Layout title="Research - The Romano Lab">
   <h1>Our Research</h1>
   
-  <section class="research-overview">
-    <p class="lead">
-      The Romano Lab conducts original research at the interface of clinical/translational informatics and environmental health, with particular focus on developing new artificial intelligence (AI) models that explain the biology underlying environmental risk factors and mechanisms of disease. Other areas of research interest include autoimmune-related adverse events, maternal environmental health, and natural products drug discovery. Dr. Romano leads the development of several major biomedical knowledge bases, including ComptoxAI, VenomKB, and the Alzheimer's Knowledge Base.
-    </p>
-  </section>
-  
-  <section class="research-areas">
-    {research.areas.map((area) => (
-      <div class="research-area">
+  <p class="lead">
+    The Romano Lab conducts original research at the interface of clinical/translational informatics and environmental health, with particular focus on developing new artificial intelligence (AI) models that explain the biology underlying environmental risk factors and mechanisms of disease. Other areas of research interest include autoimmune-related adverse events, maternal environmental health, and natural products drug discovery. Dr. Romano leads the development of several major biomedical knowledge bases, including ComptoxAI, VenomKB, and the Alzheimer's Knowledge Base.
+  </p>
+
+  {research.areas.map((area) => (
+    <section class="section">
+      <div class="section-header">
         <h2>{area.title}</h2>
-        <div class="area-content">
-          {area.image && (
-            <img src={area.image} alt={area.title} class="area-image" />
+        <div class="section-line"></div>
+      </div>
+      <div class="area-content">
+        <div class="area-text">
+          <p>{area.description}</p>
+          {area.publications && (
+            <div class="related-pubs">
+              <h3>Selected publications</h3>
+              <ul>
+                {area.publications.map((pub) => (
+                  <li>{pub}</li>
+                ))}
+              </ul>
+            </div>
           )}
-          <div class="area-text">
-            <p>{area.description}</p>
-            {area.publications && (
-              <div class="related-pubs">
-                <h4>Selected Publications:</h4>
-                <ul>
-                  {area.publications.map((pub) => (
-                    <li>{pub}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
         </div>
+        {area.image && (
+          <a href={area.image} title="View full size">
+            <img src={area.image} alt={`${area.title} figure (view full size)`} class="area-image" />
+          </a>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <section class="section">
+    <div class="section-header">
+      <h2>Funding</h2>
+      <div class="section-line"></div>
+    </div>
+    <p>We're tremendously grateful for our funding sources, including both federal and private organizations.</p>
+    {[
+      ["Current", research.funding],
+      ["Past", research.pastFunding],
+    ].map(([label, grants]) => (
+      <div class="split">
+        <h3>{label} funding</h3>
+        <ul class="rows grants">
+          {grants.map((grant) => (
+            <li>
+              <span>{grant.title}</span>
+              <span class="meta">
+                <strong>{grant.agency}</strong>
+                {grant.awardNumber && (
+                  <span class="award-number">
+                    {grant.url ? (
+                      <a href={grant.url} target="_blank" rel="noopener">{grant.awardNumber}</a>
+                    ) : (
+                      grant.awardNumber
+                    )}
+                  </span>
+                )}
+              </span>
+              <span class="meta years">{grant.years}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     ))}
-  </section>
-  
-  <section class="funding">
-    <h2>Funding</h2>
-    <p>We're tremendously grateful for our funding sources, including both federal and private organizations:</p>
-    <h3>Current Funding</h3>
-    <ul>
-      {research.funding.map((grant) => (
-        <li>
-          <strong>{grant.agency}</strong>
-          {grant.awardNumber && (
-            <span class="award-number">
-              {" "}[{grant.url ? (
-                <a href={grant.url} target="_blank" rel="noopener">{grant.awardNumber}</a>
-              ) : (
-                grant.awardNumber
-              )}]</span>
-          )}:
-          {" "}{grant.title} ({grant.years}).
-        </li>
-      ))}
-    </ul>
-    <h3>Past Funding</h3>
-    <ul>
-      {research.pastFunding.map((grant) => (
-        <li>
-          <strong>{grant.agency}</strong>
-          {grant.awardNumber && (
-            <span class="award-number">
-              {" "}[{grant.url ? (
-                <a href={grant.url} target="_blank" rel="noopener">{grant.awardNumber}</a>
-              ) : (
-                grant.awardNumber
-              )}]</span>
-          )}:
-          {" "}{grant.title} ({grant.years}).
-        </li>
-      ))}
-    </ul>
   </section>
 </Layout>
