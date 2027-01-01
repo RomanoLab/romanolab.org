@@ -2,14 +2,12 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Romano Lab @ Penn">
+<Layout title="The Romano Lab @ Penn">
     <div class="hero" id="hero">
+        <div class="hero-inner">
         <div class="hero-content">
-            <p class="hero-eyebrow">Penn Medicine · DBEI</p>
-            <h1>Romano Lab</h1>
-            <p class="hero-tagline">
-                Knowledge-Driven Translational Bioinformatics
-            </p>
+            <p class="hero-eyebrow">The Romano Lab @ Penn</p>
+            <h1>Knowledge-Driven Translational Bioinformatics</h1>
             <p class="hero-desc">
                 We combine AI methods with structured biomedical knowledge to
                 discover mechanisms underlying complex diseases and improve
@@ -23,7 +21,8 @@ import Layout from "../layouts/Layout.astro";
             </div>
         </div>
         <div class="hero-graphic">
-            <canvas id="graphCanvas"></canvas>
+            <canvas id="graphCanvas" aria-hidden="true"></canvas>
+        </div>
         </div>
     </div>
 
@@ -97,25 +96,13 @@ import Layout from "../layouts/Layout.astro";
 </Layout>
 
 <script>
-    // Theme colors matching 3B Midnight Blue
-    const THEME_COLORS = {
-        primary: "#06b6d4", // Cyan
-        secondary: "#0ea5e9", // Sky blue
-        purple: "#8b5cf6", // Purple accent
-        green: "#10b981", // Green accent
-        edge: "rgba(6, 182, 212, 0.25)",
-        nodeGlow: "rgba(6, 182, 212, 0.4)",
-    };
+    // Logo colors on Penn Blue (style guide v1.0, page 4)
+    const NODE_COLOR = "#B1CFE7"; // light blue
+    const EDGE_COLOR = "#627191"; // muted blue, the logo's faded bonds
+    const PATH_COLOR = "#FFFFFF"; // white, the logo's path bonds
 
-    // Node color palette matching theme
-    const NODE_COLORS = [
-        "#06b6d4", // Cyan
-        "#0ea5e9", // Sky blue
-        "#8b5cf6", // Purple
-        "#10b981", // Green
-        "#22d3ee", // Light cyan
-        "#38bdf8", // Light sky
-    ];
+    // Node types match the logo: circle, square and diamond
+    const NODE_SHAPES = ["circle", "square", "diamond"];
 
     // Initialize canvas with proper sizing
     function initCanvas() {
@@ -158,16 +145,16 @@ import Layout from "../layouts/Layout.astro";
         const edges: any[] = [];
         const degrees = new Array(nodeCount).fill(0);
 
-        // Generate random nodes with theme colors
+        // Generate random nodes of each type
         for (let i = 0; i < nodeCount; i++) {
             nodes.push({
                 id: i,
-                color: NODE_COLORS[i % NODE_COLORS.length],
+                shape: NODE_SHAPES[i % NODE_SHAPES.length],
                 x: Math.random() * (width - 40) + 20,
                 y: Math.random() * (height - 40) + 20,
                 vx: 0,
                 vy: 0,
-                radius: 3 + Math.random() * 4, // Variable node sizes
+                radius: 4 + Math.random() * 4, // Variable node sizes
                 isDragging: false,
                 isFixed: false,
             });
@@ -192,6 +179,12 @@ import Layout from "../layouts/Layout.astro";
             edges.push({ source, target });
             degrees[source]++;
             degrees[target]++;
+        }
+
+        // Highlight the path from the last node back to the first. The first
+        // nodeCount - 1 edges are the spanning tree: edge i - 1 leaves node i.
+        for (let i = nodeCount - 1; i > 0; i = edges[i - 1].target) {
+            edges[i - 1].onPath = true;
         }
 
         return { nodes, edges };
@@ -294,59 +287,41 @@ import Layout from "../layouts/Layout.astro";
         // Clear canvas
         ctx.clearRect(0, 0, width, height);
 
-        // Draw edges with gradient effect
+        // Draw edges, with one highlighted path as in the logo
         graph.edges.forEach((edge: any) => {
             const source = graph.nodes[edge.source];
             const target = graph.nodes[edge.target];
-
-            const gradient = ctx.createLinearGradient(
-                source.x,
-                source.y,
-                target.x,
-                target.y,
-            );
-            gradient.addColorStop(0, source.color + "40");
-            gradient.addColorStop(1, target.color + "40");
-
             ctx.beginPath();
             ctx.moveTo(source.x, source.y);
             ctx.lineTo(target.x, target.y);
-            ctx.strokeStyle = gradient;
-            ctx.lineWidth = 1;
+            ctx.strokeStyle = edge.onPath ? PATH_COLOR : EDGE_COLOR;
+            ctx.lineWidth = edge.onPath ? 2.5 : 1;
             ctx.stroke();
         });
 
-        // Draw nodes with glow effect
+        // Draw nodes
         graph.nodes.forEach((node: any) => {
-            // Outer glow
-            const glowGradient = ctx.createRadialGradient(
-                node.x,
-                node.y,
-                0,
-                node.x,
-                node.y,
-                node.radius * 3,
-            );
-            glowGradient.addColorStop(0, node.color + "60");
-            glowGradient.addColorStop(1, node.color + "00");
-
+            const { x, y, radius: r } = node;
             ctx.beginPath();
-            ctx.arc(node.x, node.y, node.radius * 3, 0, Math.PI * 2);
-            ctx.fillStyle = glowGradient;
+            if (node.shape === "circle") {
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+            } else if (node.shape === "square") {
+                ctx.rect(x - r * 0.9, y - r * 0.9, r * 1.8, r * 1.8);
+            } else {
+                const d = r * 1.25;
+                ctx.moveTo(x, y - d);
+                ctx.lineTo(x + d, y);
+                ctx.lineTo(x, y + d);
+                ctx.lineTo(x - d, y);
+                ctx.closePath();
+            }
+            ctx.fillStyle = NODE_COLOR;
             ctx.fill();
-
-            // Main node
-            ctx.beginPath();
-            ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-            ctx.fillStyle = node.color;
-            ctx.globalAlpha = node.isDragging ? 1 : 0.85;
-            ctx.fill();
-            ctx.globalAlpha = 1;
 
             // Highlight ring for dragged nodes
             if (node.isDragging) {
                 ctx.beginPath();
-                ctx.arc(node.x, node.y, node.radius + 3, 0, Math.PI * 2);
+                ctx.arc(x, y, r + 5, 0, Math.PI * 2);
                 ctx.strokeStyle = "#fff";
                 ctx.lineWidth = 2;
                 ctx.stroke();
@@ -425,6 +400,12 @@ import Layout from "../layouts/Layout.astro";
         width: number,
         height: number,
     ) {
+        // Settle the layout without animating for people who prefer less motion
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            for (let i = 0; i < 300; i++) applyForces(graph, width, height);
+            drawGraph(graph, canvas, width, height);
+            return;
+        }
         function step() {
             applyForces(graph, width, height);
             drawGraph(graph, canvas, width, height);

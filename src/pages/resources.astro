@@ -6,7 +6,7 @@ const resourcesData = await import('../data/resources.json');
 const resources = resourcesData.default;
 ---
 
-<Layout title="Resources - Romano Lab">
+<Layout title="Resources - The Romano Lab">
   <h1>Resources</h1>
 
   <section class="resources-overview">
@@ -86,14 +86,14 @@ const resources = resourcesData.default;
 
   .resource-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
     gap: 1.5rem;
   }
 
   .resource-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: 16px;
+    border-radius: 4px;
     padding: 2rem;
     transition: all 0.3s ease;
   }
@@ -105,13 +105,13 @@ const resources = resourcesData.default;
 
   .resource-card h3 {
     font-size: 1.25rem;
-    font-weight: 600;
+    font-weight: 700;
     margin: 0 0 1rem;
     color: var(--color-primary);
   }
 
   .resource-desc {
-    font-size: 0.95rem;
+    font-size: 17px;
     color: var(--color-on-surface);
     line-height: 1.7;
     margin: 0 0 1.5rem;
@@ -126,24 +126,23 @@ const resources = resourcesData.default;
 
   .resource-link {
     padding: 0.5rem 1rem;
-    background: var(--color-primary-muted);
-    border: 1px solid rgba(6, 182, 212, 0.3);
-    border-radius: 6px;
-    font-size: 0.85rem;
-    font-weight: 500;
+    background: #fff;
+    border: 1px solid var(--color-primary);
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 700;
     color: var(--color-primary);
     text-decoration: none;
     transition: all 0.2s;
   }
 
   .resource-link:hover {
-    background: rgba(6, 182, 212, 0.25);
-    border-color: var(--color-primary);
-    color: var(--color-primary-hover);
+    background: var(--color-primary);
+    color: #fff;
   }
 
   .resource-pub {
-    font-size: 0.85rem;
+    font-size: 15px;
     color: var(--color-muted);
     margin: 0;
     padding-top: 1rem;
@@ -151,7 +150,7 @@ const resources = resourcesData.default;
   }
 
   .pub-label {
-    font-weight: 500;
+    font-weight: 700;
     color: var(--color-on-surface);
   }
 

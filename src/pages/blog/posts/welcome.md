@@ -1,4 +1,5 @@
 ---
+layout: ../../../layouts/Post.astro
 title: "Welcome to the Romano Lab"
 date: "2025-07-19"
 author: "Joseph D. Romano"

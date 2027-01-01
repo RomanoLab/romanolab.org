@@ -1,0 +1,7 @@
+/* CMU fonts, from the Romano Lab style guide v1.0. SIL Open Font License 1.1, see /fonts/OFL.txt. */
+@font-face { font-family: 'CMU Sans Serif Demi Condensed'; font-weight: 600; font-style: normal; font-display: swap; src: url('/fonts/cmu-sans-serif-demi-condensed-600-roman.woff2') format('woff2'); }
+@font-face { font-family: 'CMU Sans Serif'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/cmu-sans-serif-500-roman.woff2') format('woff2'); }
+@font-face { font-family: 'CMU Sans Serif'; font-weight: 500; font-style: italic; font-display: swap; src: url('/fonts/cmu-sans-serif-500-italic.woff2') format('woff2'); }
+@font-face { font-family: 'CMU Sans Serif'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/cmu-sans-serif-700-roman.woff2') format('woff2'); }
+@font-face { font-family: 'CMU Sans Serif'; font-weight: 700; font-style: italic; font-display: swap; src: url('/fonts/cmu-sans-serif-700-italic.woff2') format('woff2'); }
+@font-face { font-family: 'CMU Typewriter Text'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/cmu-typewriter-text-500-roman.woff2') format('woff2'); }

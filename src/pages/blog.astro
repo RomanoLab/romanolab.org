@@ -8,7 +8,7 @@ const sortedPosts = posts.sort((a, b) =>
 );
 ---
 
-<Layout title="Blog - Romano Lab">
+<Layout title="Blog - The Romano Lab">
   <h1>Lab Blog</h1>
   
   <p class="blog-intro">
@@ -43,7 +43,7 @@ const sortedPosts = posts.sort((a, b) =>
 <style>
   .blog-intro {
     font-size: 1.2rem;
-    color: #666;
+    color: var(--color-muted);
     margin-bottom: 3rem;
   }
   
@@ -54,10 +54,9 @@ const sortedPosts = posts.sort((a, b) =>
   
   .post-card {
     padding: 2rem;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    background: white;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-surface);
   }
   
   .post-card h2 {
@@ -65,7 +64,7 @@ const sortedPosts = posts.sort((a, b) =>
   }
   
   .post-card h2 a {
-    color: #003366;
+    color: var(--color-primary);
     text-decoration: none;
   }
   
@@ -78,19 +77,19 @@ const sortedPosts = posts.sort((a, b) =>
     gap: 1rem;
     margin-bottom: 1rem;
     font-size: 0.9rem;
-    color: #666;
+    color: var(--color-muted);
   }
   
   .excerpt {
     line-height: 1.6;
-    color: #555;
+    color: var(--color-on-surface);
     margin-bottom: 1rem;
   }
   
   .read-more {
-    color: #003366;
+    color: var(--color-primary);
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 700;
   }
   
   .read-more:hover {
@@ -100,7 +99,7 @@ const sortedPosts = posts.sort((a, b) =>
   .no-posts {
     text-align: center;
     padding: 4rem 2rem;
-    color: #666;
+    color: var(--color-muted);
     font-style: italic;
   }
 </style>

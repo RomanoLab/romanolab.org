@@ -8,8 +8,18 @@ export interface Props {
 
 const {
     title,
-    description = "Romano Lab - Translational Bioinformatics at UPenn",
+    description = "The Romano Lab at the University of Pennsylvania: knowledge-driven translational bioinformatics.",
 } = Astro.props;
+
+const path = Astro.url.pathname;
+const navItems = [
+    ["/", "Home"],
+    ["/people", "People"],
+    ["/research", "Research"],
+    ["/publications", "Publications"],
+    ["/resources", "Resources"],
+    ["/contact", "Contact"],
+];
 ---
 
 <!doctype html>
@@ -18,22 +28,65 @@ const {
         <meta charset="UTF-8" />
         <meta name="description" content={description} />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-            rel="stylesheet"
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <meta name="theme-color" content="#011F5B" />
+        {
+            [
+                "cmu-sans-serif-500-roman",
+                "cmu-sans-serif-demi-condensed-600-roman",
+            ].map((font) => (
+                <link
+                    rel="preload"
+                    href={`/fonts/${font}.woff2`}
+                    as="font"
+                    type="font/woff2"
+                    crossorigin
+                />
+            ))
+        }
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="The Romano Lab @ Penn" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={new URL(path, Astro.site)} />
+        <meta
+            property="og:image"
+            content={new URL(
+                "/images/logo/romanolab-link-preview-blue-1200x630.png",
+                Astro.site,
+            )}
         />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta property="og:image:alt" content="The Romano Lab logo" />
+        <meta name="twitter:card" content="summary_large_image" />
         <title>{title}</title>
     </head>
     <body>
+        <a href="#main" class="skip-link">Skip to main content</a>
         <header>
-            <nav>
+            <div class="school-bar">
+                <div class="school-bar-inner">
+                    <a href="https://www.med.upenn.edu/">
+                        <img
+                            src="https://www.med.upenn.edu/images/psom_logo_blue.svg"
+                            alt="Perelman School of Medicine at the University of Pennsylvania"
+                            width="213"
+                            height="60"
+                        />
+                    </a>
+                </div>
+            </div>
+            <nav class="lab-bar" aria-label="Main">
                 <div class="nav-container">
                     <a href="/" class="logo">
-                        <span class="logo-mark">RL</span>
-                        Romano Lab
+                        <img
+                            src="/images/logo/romanolab-compact-reversed.svg"
+                            alt="Romano Lab home"
+                            width="148"
+                            height="40"
+                        />
                     </a>
                     <button
                         class="nav-toggle"
@@ -45,46 +98,73 @@ const {
                         <span class="bar"></span>
                     </button>
                     <ul class="nav-links">
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/people">People</a></li>
-                        <li><a href="/research">Research</a></li>
-                        <li><a href="/publications">Publications</a></li>
-                        <li><a href="/resources">Resources</a></li>
-                        <li><a href="/contact">Contact</a></li>
+                        {
+                            navItems.map(([href, label]) => (
+                                <li>
+                                    <a
+                                        href={href}
+                                        aria-current={
+                                            path.replace(/(.)\/$/, "$1") === href
+                                                ? "page"
+                                                : undefined
+                                        }
+                                    >
+                                        {label}
+                                    </a>
+                                </li>
+                            ))
+                        }
                     </ul>
                 </div>
             </nav>
         </header>
 
-        <main>
+        <main id="main">
             <slot />
         </main>
 
         <footer>
             <div class="footer-container">
-                <p>
-                    &copy; {new Date().getFullYear()}
-                    <a href="https://jdr.bio">Joseph D. Romano</a> and the Romano
-                    Lab. All rights reserved.
-                </p>
+                <a href="/">
+                    <img
+                        src="/images/logo/romanolab-compact-reversed.svg"
+                        alt="Romano Lab home"
+                        width="148"
+                        height="40"
+                        loading="lazy"
+                    />
+                </a>
+                <div>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="https://www.upenn.edu/about/privacy_policy"
+                                >Privacy Policy</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="https://accessibility.web-resources.upenn.edu/get-help"
+                                >Report Accessibility Issues and Get Help</a
+                            >
+                        </li>
+                    </ul>
+                    <p>&copy; The Trustees of the University of Pennsylvania</p>
+                </div>
             </div>
         </footer>
 
         <script>
             const btn = document.querySelector(".nav-toggle");
             const list = document.querySelector(".nav-links");
-            const body = document.body;
 
             function closeMenu() {
                 list?.classList.remove("open");
-                body.classList.remove("menu-open");
                 btn?.setAttribute("aria-expanded", "false");
             }
 
             if (btn && list) {
                 btn.addEventListener("click", () => {
                     const open = list.classList.toggle("open");
-                    body.classList.toggle("menu-open", open);
                     btn.setAttribute("aria-expanded", String(open));
                 });
 

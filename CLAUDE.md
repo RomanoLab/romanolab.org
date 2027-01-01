@@ -48,11 +48,12 @@ The site uses JSON files in `src/data/` for content:
 - `research.json` - Research areas and funding information
 
 ### Styling
-- Global styles in `src/styles/global.css`
-- Uses Tailwind CSS 4 via Vite plugin
+- Follows the Romano Lab style guide v1.0 (source: romanolab/romanolab-style)
+- `src/styles/romanolab-colors.css` and the logo, icon and font files in `public/` are unmodified copies from that repo; update them there first
+- `src/styles/global.css` maps the brand colors to theme variables: white pages with Penn Blue header, hero and footer. `--rl-cat-*`, `--rl-seq-*` and `--rl-div-*` are for figures only
+- Self-hosted CMU fonts: Demi Condensed 600 for h1, Sans Serif 700 for headings, 500 for text (no other weights)
+- The PSOM logo and footer lines follow the [PSOM web standards](https://www.med.upenn.edu/logo-branding-guidelines/web-design-standards.html). Keep the lab logo smaller than and apart from the PSOM logo, and never edit the PSOM logo
 - Mobile-responsive navigation with hamburger menu
-- Google Fonts integration (Voces font family)
-- Dark theme by default (`data-theme="dark"`)
 
 ### Configuration
 - Site URL configured as 'https://romanolab.org' in astro.config.mjs
